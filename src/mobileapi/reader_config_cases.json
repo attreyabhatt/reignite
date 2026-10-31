@@ -1,0 +1,21 @@
+[
+  {"name":"defaults","valid":true,"config":{}},
+  {"name":"off switch","valid":true,"config":{"apps":{"com.instagram.android":{"enabled":false}}}},
+  {"name":"alias and bounded parameter","valid":true,"config":{"apps":{"co.hinge.app":{"profiles":[{"min_version":100,"max_version":200,"aliases":{"composeChatRoot":["newChatRoot"]},"thresholds":{"header_max_bottom":0.18}}]}}}},
+  {"name":"nonoverlapping profiles","valid":true,"config":{"apps":{"com.tinder":{"profiles":[{"min_version":1,"max_version":100},{"min_version":101,"max_version":null}]}}}},
+  {"name":"script field","valid":false,"config":{"script":"alert(1)"}},
+  {"name":"unapproved app","valid":false,"config":{"apps":{"com.okcupid.okcupid":{}}}},
+  {"name":"permission change","valid":false,"config":{"apps":{"co.hinge.app":{"can_take_screenshot":true}}}},
+  {"name":"string boolean","valid":false,"config":{"apps":{"co.hinge.app":{"enabled":"true"}}}},
+  {"name":"string version","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"min_version":"100"}]}}}},
+  {"name":"boolean version","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"min_version":true}]}}}},
+  {"name":"reversed range","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"min_version":200,"max_version":100}]}}}},
+  {"name":"overlapping profiles","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"min_version":1,"max_version":100},{"min_version":100}]}}}},
+  {"name":"unknown canonical selector","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"aliases":{"arbitrary_control":["newControl"]}}]}}}},
+  {"name":"full resource path","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"aliases":{"header":["co.hinge.app:id/newHeader"]}}]}}}},
+  {"name":"canonical collision","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"aliases":{"header":["viewPager"]}}]}}}},
+  {"name":"duplicate alias","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"aliases":{"header":["newNode"],"viewPager":["newNode"]}}]}}}},
+  {"name":"too permissive sender","valid":false,"config":{"apps":{"com.instagram.android":{"profiles":[{"thresholds":{"sender_margin":0.01}}]}}}},
+  {"name":"unknown parameter","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"thresholds":{"message_limit":100}}]}}}},
+  {"name":"numeric string parameter","valid":false,"config":{"apps":{"co.hinge.app":{"profiles":[{"thresholds":{"sender_margin":"0.1"}}]}}}}
+]

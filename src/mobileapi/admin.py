@@ -15,10 +15,80 @@ from conversation.models import (
     RecommendedOpener,
 )
 from mobileapi.models import (
+    AssistantReaderConfig,
     MobileCopyEvent,
     MobileGenerationEvent,
     MobileInstallAttributionEvent,
 )
+
+
+@admin.register(AssistantReaderConfig)
+class AssistantReaderConfigAdmin(admin.ModelAdmin):
+    list_display = ("id", "label", "min_client_version", "max_client_version", "published_at", "created_at")
+    list_filter = ("published_at",)
+    actions = ("publish_revision", "duplicate_as_draft")
+    readonly_fields = ("id", "published_at", "created_at", "schema_guide")
+    fieldsets = (
+        (None, {"fields": ("id", "label", "min_client_version", "max_client_version", "config", "published_at", "created_at")}),
+        ("Schema and allowed settings", {"fields": ("schema_guide",), "classes": ("collapse",)}),
+    )
+
+    def get_readonly_fields(self, request, obj=None):
+        return self.readonly_fields + (("label", "min_client_version", "max_client_version", "config") if obj and obj.published_at else ())
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def has_publish_permission(self, request):
+        return request.user.has_perm("mobileapi.publish_assistantreaderconfig")
+
+    @admin.display(description="Reader configuration reference")
+    def schema_guide(self, obj):
+        import json
+        from .reader_config import CONTRACT
+        example = {"apps": {"co.hinge.app": {"enabled": True, "profiles": [{
+            "min_version": 1, "max_version": None,
+            "aliases": {"composeChatRoot": ["newComposeChatRoot"]},
+            "thresholds": {"header_max_bottom": 0.18}}]}}}
+        return format_html("<p>Data only. Versions refer to Android version codes. Profiles must not overlap. "
+                           "Omitted settings use built-in defaults. Test fictional layouts before publishing. "
+                           "To roll back, duplicate an older revision and publish the copy.</p><pre>{}</pre><pre>{}</pre>",
+                           json.dumps(example, indent=2), json.dumps(CONTRACT, indent=2))
+
+    @admin.action(description="Publish selected draft revision", permissions=["publish"])
+    def publish_revision(self, request, queryset):
+        from django.db import transaction
+        from django.core.exceptions import ValidationError
+        if queryset.count() != 1:
+            self.message_user(request, "Select exactly one draft to publish.", level="ERROR")
+            return
+        with transaction.atomic():
+            release = queryset.select_for_update().get()
+            if release.published_at:
+                self.message_user(request, "This revision is already published. Duplicate it to create a new release.", level="WARNING")
+                return
+            release.published_at = timezone.now()
+            try:
+                release.save()
+            except ValidationError as error:
+                self.message_user(request, str(error), level="ERROR")
+                return
+            self.log_change(request, release, "Published reader configuration revision.")
+        self.message_user(request, f"Published revision {release.pk}. Applicable clients fetch it on their next refresh.")
+
+    @admin.action(description="Duplicate selected revision as a draft (also used for rollback)", permissions=["add"])
+    def duplicate_as_draft(self, request, queryset):
+        from copy import deepcopy
+        from django.http import HttpResponseRedirect
+        if queryset.count() != 1:
+            self.message_user(request, "Select exactly one revision to duplicate.", level="ERROR")
+            return
+        source = queryset.get()
+        draft = AssistantReaderConfig.objects.create(label=("Copy of " + source.label)[:100],
+            min_client_version=source.min_client_version, max_client_version=source.max_client_version,
+            config=deepcopy(source.config))
+        self.log_addition(request, draft, f"Copied reader revision {source.pk} into a draft.")
+        return HttpResponseRedirect(reverse("admin:mobileapi_assistantreaderconfig_change", args=[draft.pk]))
 
 
 class MobileGuestTrial(GuestTrial):

@@ -1,8 +1,10 @@
 from django.urls import path
 from . import views
 from . import community_views
+from .reader_config_views import assistant_reader_config
 
 urlpatterns = [
+    path("assistant-reader-config/", assistant_reader_config, name="assistant_reader_config"),
     # Authentication
     path("register/", views.register, name="mobile_register"),
     path("login/", views.login, name="mobile_login"),

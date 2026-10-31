@@ -2,6 +2,48 @@ from django.contrib.auth.models import User
 from django.db import models
 
 
+class AssistantReaderConfig(models.Model):
+    label = models.CharField(max_length=100)
+    min_client_version = models.PositiveIntegerField(default=92)
+    max_client_version = models.PositiveIntegerField(null=True, blank=True)
+    config = models.JSONField(default=dict, blank=True,
+        help_text="Limited reader settings. Start with {\"apps\": {}}. See the reader configuration guide.")
+    published_at = models.DateTimeField(null=True, blank=True, editable=False, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["-id"]
+        verbose_name = "Assistant reader configuration"
+        permissions = [("publish_assistantreaderconfig", "Can publish assistant reader configuration")]
+
+    def clean(self):
+        from django.core.exceptions import ValidationError
+        from .reader_config import CONTRACT, integer, validate_reader_config
+        if not integer(self.min_client_version, CONTRACT["min_client_version"]) or \
+                self.max_client_version is not None and (not integer(self.max_client_version) or self.max_client_version < self.min_client_version):
+            raise ValidationError("Invalid client version range. Reader configuration requires version 92 or newer.")
+        try:
+            validate_reader_config(self.config)
+        except (ValueError, TypeError) as error:
+            raise ValidationError({"config": "Invalid reader configuration."}) from error
+        if self.pk and type(self).objects.filter(pk=self.pk, published_at__isnull=False).exists():
+            old = type(self).objects.get(pk=self.pk)
+            if any(getattr(old, field) != getattr(self, field) for field in
+                   ("label", "config", "min_client_version", "max_client_version", "published_at")):
+                raise ValidationError("Published revisions are immutable. Duplicate as a draft instead.")
+
+    def save(self, *args, **kwargs):
+        from django.db import transaction
+        with transaction.atomic():
+            if self.pk:
+                type(self).objects.select_for_update().filter(pk=self.pk).first()
+            self.full_clean()
+            return super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.pk or 'Draft'}: {self.label}"
+
+
 class MobileGenerationEvent(models.Model):
     class UserType(models.TextChoices):
         FREE = "free", "Free"

@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "min_client_version": 92,
+  "max_bytes": 32768,
+  "apps": {
+    "com.whatsapp": {
+      "ids": ["conversation_contact", "conversation_contact_name", "conversation_title", "conversation_contact_status", "subtitle", "entry", "message_text", "row", "main_layout", "message_container", "message_row", "status", "message_status", "status_icon", "participant_name", "message_sender_name", "group_participants", "conversation_group_name", "name", "sender_name"],
+      "thresholds": {"sender_margin": [0.08, 0.08, 0.20], "bubble_max_width": [0.92, 0.80, 0.92]}
+    },
+    "co.hinge.app": {
+      "ids": ["composeChatRoot", "header", "viewPager", "messageComposition", "microphoneButton", "chat_title", "conversation_title", "match_name", "chat_name", "toolbar_name", "toolbar_title", "header_title", "chat_header", "conversation_header", "message_list", "chat_list", "message_body", "message_text", "chat_message_text", "message_content", "group_title", "group_members", "profile_screen", "profile_details_pager", "profile_card", "quoted_message", "reply_preview", "timestamp", "typing_indicator"],
+      "thresholds": {"sender_margin": [0.08, 0.08, 0.20], "header_max_bottom": [0.16, 0.12, 0.20], "title_min_height": [0.35, 0.35, 0.60], "content_gap_width": [0.05, 0.0, 0.08], "semantic_vertical_tolerance": [0.06, 0.0, 0.08]}
+    },
+    "com.bumble.app": {
+      "ids": ["chatToolbar_title", "toolbar_content", "chat_list", "message_bubble", "message_container", "message_text", "chat_message_text", "message_content", "message_text_view", "timestamp_text", "recording_IconComponent", "chatMultimediaRecordingView", "group_title", "group_members", "profile_screen", "quoted_message", "reply_preview"],
+      "thresholds": {"sender_margin": [0.08, 0.08, 0.20]}
+    },
+    "com.tinder": {
+      "ids": ["textViewName", "chat_recycler_view", "chatTextMessageContent", "text_message", "message_text", "message_body", "chat_message_text", "chatMessageSuccessStatus", "chatMessageAvatar", "chatMessageHeart", "heartEmpty", "layout_chat_message_timestamp", "group_title", "group_members", "profile_screen", "quoted_message", "reply_preview"],
+      "thresholds": {"sender_margin": [0.08, 0.08, 0.20]}
+    },
+    "com.instagram.android": {
+      "ids": ["header_title", "header_title_subtitle_container", "header_subtitle", "thread_fragment_container", "action_bar_title", "action_bar_textview_title", "action_bar_large_title", "action_bar_large_title_auto_size", "thread_title", "direct_thread_title", "action_bar_container", "action_bar", "thread_header", "direct_thread_header", "row_thread_composer_edittext", "direct_thread_composer_edittext", "message_composer_bar", "message_list", "direct_thread_view_recycler_view", "direct_thread_recycler_view", "message_content", "direct_text_message_text_view", "direct_text_message_container", "direct_text_message_bubble", "message_content_portrait_xma_container", "direct_context_reply_context_info_text_view", "direct_expandable_text_message_text_view", "expired_message_placeholder", "placeholder_title", "placeholder_message", "message_reactions_pill_container", "sender_avatar", "direct_message_avatar", "direct_text_message_timestamp", "direct_thread_timestamp", "timestamp", "direct_thread_seen_indicator", "direct_seen_state_container", "direct_seen_state_avatar", "direct_message_reactions", "direct_reactions_container", "direct_text_message_status", "direct_thread_profile_picture", "group_title", "group_members", "group_participants", "direct_thread_group_title", "thread_group_title", "direct_group_thread_title", "direct_message_sender_name", "layout_comment_thread_edittext", "reel_viewer_root", "direct_inbox_recycler_view", "profile_header", "row_profile_header", "direct_broadcast_channel_header", "direct_thread_vanish_mode_banner"],
+      "thresholds": {"sender_margin": [0.08, 0.08, 0.20]}
+    }
+  }
+}
