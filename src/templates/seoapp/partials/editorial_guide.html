@@ -2,7 +2,13 @@
     <div class="guide-quick-answer">
         <p class="guide-eyebrow">Start here</p>
         <p>{{ guide.answer }}</p>
-        {% if not guide.hide_tool %}<p><a href="#web-tool" class="guide-tool-link">Get reply ideas for your own conversation &darr;</a></p>{% endif %}
+        {% if not guide.hide_tool %}
+            {% if tool_link_label %}
+            <p><a href="#web-tool" class="guide-tool-link guide-tool-link--scenario" data-tool-situation="{{ tool_situation }}">{{ tool_link_label }} <span aria-hidden="true">&darr;</span></a></p>
+            {% else %}
+            <p><a href="#web-tool" class="guide-tool-link">Get reply ideas for your own conversation &darr;</a></p>
+            {% endif %}
+        {% endif %}
     </div>
     <nav class="guide-contents" aria-label="On this page">
         <span>In this guide</span>

@@ -177,7 +177,7 @@ def _build_prompts(last_text: str, situation: str, her_info: str, custom_instruc
         conversation = (last_text or "").strip()
         if not conversation:
             conversation = "[No conversation provided]"
-        system_prompt = get_web_reply_prompt(conversation)
+        system_prompt = get_web_reply_prompt(conversation, situation=situation)
         user_prompt = get_web_reply_user_prompt()
 
     system_prompt = (

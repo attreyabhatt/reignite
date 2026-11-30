@@ -760,15 +760,17 @@ for _slug, _links in SITUATION_INCOMING_LINKS.items():
 from seoapp.organic_guides import (
     NEW_GUIDES, INCOMING_LINKS, REDIRECTS, CLUSTERS, EXISTING_CLUSTERS,
 )
+from seoapp.dating_guides import DATING_GUIDES, DATING_GUIDE_INCOMING_LINKS
 from seoapp.organic_refresh import SITUATION_REFRESH
 
 for _slug, _fields in SITUATION_REFRESH.items():
     SITUATION_PAGES[_slug].update(_fields)
-SITUATION_PAGES.update(NEW_GUIDES)
-SITUATION_PAGE_ORDER.extend(NEW_GUIDES)
-for _slug, _links in INCOMING_LINKS.items():
-    SITUATION_PAGES[_slug]["related_slugs"] = list(dict.fromkeys(
-        [*SITUATION_PAGES[_slug]["related_slugs"], *_links]))
+for _guides, _incoming_links in ((NEW_GUIDES, INCOMING_LINKS), (DATING_GUIDES, DATING_GUIDE_INCOMING_LINKS)):
+    SITUATION_PAGES.update(_guides)
+    SITUATION_PAGE_ORDER.extend(_guides)
+    for _slug, _links in _incoming_links.items():
+        SITUATION_PAGES[_slug]["related_slugs"] = list(dict.fromkeys(
+            [*SITUATION_PAGES[_slug]["related_slugs"], *_links]))
 for _old, _replacement in REDIRECTS.items():
     SITUATION_PAGES.pop(_old, None)
     SITUATION_PAGE_ORDER.remove(_old)

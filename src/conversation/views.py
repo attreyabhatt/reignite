@@ -11,6 +11,7 @@ from .web_conversion import (continuation_context, record_event, save_pending, r
 
 from conversation.utils.web.image_web import extract_conversation_from_image_web
 from conversation.utils.web.custom_web import generate_web_response
+from conversation.utils.web.prompts_web import REPLY_GOALS
 from conversation.utils.web_guest_logging import log_guest_web_attempt
 
 from django_ratelimit.decorators import ratelimit
@@ -24,7 +25,8 @@ ALLOWED_SITUATIONS = {
     "stuck_after_reply", "dry_reply", "she_asked_question",
     "feels_like_interview", "sassy_challenge", "spark_deeper_conversation",
     "pivot_conversation", "left_on_read", "reviving_old_chat",
-    "recovering_after_cringe", "ask_her_out", "switching_platforms"
+    "recovering_after_cringe", "ask_her_out", "switching_platforms",
+    *REPLY_GOALS,
 }
 
 MAX_LAST_TEXT = 8000          # protect model + DB

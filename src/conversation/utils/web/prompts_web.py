@@ -3,6 +3,40 @@ Web-specific prompts for Gemini-powered AI generation.
 Mirrors the mobile prompt surface under a web namespace.
 """
 
+REPLY_GOALS = {
+    "confirm_date": (
+        "Write a short check-in to confirm an existing date. Use only the timing and location "
+        "given in the conversation. If any essential detail is missing or unsettled, ask to "
+        "clarify it. Avoid adding a new invitation or pressuring them for an answer."
+    ),
+    "end_conversation": (
+        "Write a brief, kind closing that does not invite another reply. If the sender wants "
+        "to end contact, state the boundary clearly. If their intent is unclear, suggest a "
+        "neutral pause. Do not invent an excuse or promise future contact."
+    ),
+    "ask_for_call": (
+        "Write a low-pressure invitation to a short phone or video call before meeting. "
+        "Use a time or format only if the sender supplied it, or ask what works. If the "
+        "match already declined, accept the answer and leave them room to keep texting."
+    ),
+    "clarify_date": (
+        "Ask clearly whether the planned meetup is a date or a friendly hangout. "
+        "Use the existing plan and reflect the sender's preference if they gave one. "
+        "If the match already clarified their intent, respond to that answer without "
+        "trying to change their mind."
+    ),
+    "stay_on_app": (
+        "Write a clear response that keeps the conversation on the dating app. "
+        "Do not share or ask for a phone number, offer another platform, or promise to "
+        "share contact details later. If the match keeps pressing, offer a firm, polite boundary."
+    ),
+}
+
+DEFAULT_REPLY_GOAL = """1. Detect the tone and appropriate length from the history.
+2. Check who sent the last message.
+   - If 'her' sent it: Reply directly to her text.
+   - If 'you' sent it: Assume you are left on read. Generate playful double-text nudges to break the silence."""
+
 
 def get_web_opener_prompt(custom_instructions=""):
     """
@@ -34,7 +68,7 @@ def get_web_opener_user_prompt():
 JSON array only, no extra text."""
 
 
-def get_web_reply_prompt(last_text, custom_instructions=""):
+def get_web_reply_prompt(last_text, custom_instructions="", *, situation=""):
     """
     Return the system prompt for reply generation.
     """
@@ -42,10 +76,7 @@ def get_web_reply_prompt(last_text, custom_instructions=""):
 Generate 3 replies for a dating app based on the conversation provided.
 
 Analysis & Logic:
-1. Detect the tone and appropriate length from the history.
-2. Check who sent the last message.
-   - If 'her' sent it: Reply directly to her text.
-   - If 'you' sent it: Assume you are left on read. Generate playful double-text nudges to break the silence.
+{REPLY_GOALS.get(situation, DEFAULT_REPLY_GOAL)}
 
 Constraints:
 - No em dashes or dashes.

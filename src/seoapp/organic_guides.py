@@ -23,20 +23,24 @@ def editorial_metadata(page):
             "date_published": published}
 
 
-def section(heading, advice, rows):
-    return {"heading": heading, "paragraphs": [advice],
-            "examples": [example(*row) for row in rows]}
+def section(heading, advice, rows, related_slug=None):
+    content = {"heading": heading, "paragraphs": [advice],
+               "examples": [example(*row) for row in rows]}
+    if related_slug:
+        content["related_slug"] = related_slug
+    return content
 
 
 NEW_GUIDES = {}
 
 
-def add(slug, heading, description, cluster, answer, groups, conversations, mistakes,
-        related, situation="stuck_after_reply"):
-    NEW_GUIDES[slug] = {
+def build_guide(slug, heading, description, cluster, answer, groups, conversations, mistakes,
+                related, situation="stuck_after_reply", *, date_modified=PREPARED_ON,
+                sidebar_label=None, tool_link_label=""):
+    return {
         "slug": slug, "h1": heading, "title": heading + " | TryAgainText",
-        "meta_description": description, "sidebar_label": heading.split(":")[0],
-        "cluster": cluster, "date_modified": PREPARED_ON,
+        "meta_description": description, "sidebar_label": sidebar_label or heading.split(":")[0],
+        "cluster": cluster, "date_modified": date_modified, "tool_link_label": tool_link_label,
         "situation": "spark_deeper_conversation" if situation == "express_feelings" else situation,
         "quick_answer": answer,
         "sample_reply": groups[0][2][0][1], "prefill_text": "", "seo_sections": [],
@@ -50,6 +54,10 @@ def add(slug, heading, description, cluster, answer, groups, conversations, mist
                 {"heading": "Common mistakes and when to stop", "paragraphs": mistakes, "examples": []},
             ]},
     }
+
+
+def add(slug, *args, **kwargs):
+    NEW_GUIDES[slug] = build_guide(slug, *args, **kwargs)
 
 
 add("how-to-respond-to-wyd", "How to Respond to WYD: Casual and Flirty Replies",
@@ -269,12 +277,12 @@ add("what-to-text-before-first-date", "What to Text Before a First Date: Plans a
             ("Set a time", "Great. Does two o'clock suit you?", "One clear question resolves the missing detail."),
             ("Check preferences", "Would you prefer coffee or a walk somewhere busy?", "Give a small choice rather than a questionnaire."),
             ("Agree a meeting point", "Let's meet outside the main entrance so we're not searching for each other inside.", "Use a simple location you both understand."),
-        ]),
+        ], "how-to-ask-if-its-a-date"),
         ("Keep the gap natural", "A check-in should be something you want to share, not a strategy to keep someone interested. Let them have a life between messages.", [
             ("A real callback", "I finally heard the song you recommended. The chorus has been in my head all day.", "Only use the detail if you followed the recommendation."),
             ("A light check-in", "Hope your week's going well. Did your interview happen yet?", "Remember a real event they mentioned."),
             ("You prefer meeting first", "I've enjoyed chatting. I'll save the rest of that story for Saturday.", "This can close the chat warmly without disappearing."),
-        ]),
+        ], "how-to-ask-for-a-call-before-a-first-date"),
         ("Handle practical updates", "Be direct about changes. A confirmation clarifies a plan; it should not become a demand for reassurance.", [
             ("Confirm tomorrow", "Looking forward to tomorrow. Still good for two at the station cafe?", "Keep the details in one message."),
             ("A minor delay", "My train is running late. I expect to be about ten minutes behind; sorry for the wait.", "Give an honest estimate rather than leaving them guessing."),

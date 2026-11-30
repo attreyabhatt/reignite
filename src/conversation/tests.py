@@ -58,6 +58,21 @@ class AjaxReplyViewTests(TestCase):
         self.assertContains(response, 'Could not generate replies')
         self.assertContains(response, 'Conversation text is required.')
 
+    @patch('conversation.views.generate_web_response', return_value=('[{"message":"Example reply"}]', True))
+    def test_guide_scenarios_are_forwarded_to_the_web_generator(self, mock_generate):
+        scenarios = ('confirm_date', 'end_conversation', 'ask_for_call', 'clarify_date', 'stay_on_app')
+        self.user.chat_credit.balance = len(scenarios)
+        self.user.chat_credit.save(update_fields=['balance'])
+        for scenario in scenarios:
+            with self.subTest(scenario=scenario):
+                response = self.client.post(
+                    self.url,
+                    data={'last_text': 'you: hey\nher: hi', 'situation': scenario},
+                    HTTP_HX_REQUEST='true',
+                )
+                self.assertContains(response, 'Example reply')
+                self.assertEqual(mock_generate.call_args.args[1], scenario)
+
     def test_htmx_inline_offer_when_user_has_no_credits(self):
         chat_credit = self.user.chat_credit
         chat_credit.balance = 0

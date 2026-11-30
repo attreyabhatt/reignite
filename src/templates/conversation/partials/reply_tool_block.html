@@ -43,6 +43,7 @@
                             <option value="reviving_old_chat"{% if tool_config.selected_situation == 'reviving_old_chat' %} selected{% endif %}>I haven't talked to her in a while</option>
                             <option value="recovering_after_cringe"{% if tool_config.selected_situation == 'recovering_after_cringe' %} selected{% endif %}>I think I said something off</option>
                             <option value="switching_platforms"{% if tool_config.selected_situation == 'switching_platforms' %} selected{% endif %}>Trying to move to another platform</option>
+                            {% include "conversation/partials/guide_situation_options.html" %}
                         </select>
                     </div>
                 </div>
@@ -62,6 +63,7 @@
                     <option value="recovering_after_cringe"{% if tool_config.selected_situation == 'recovering_after_cringe' %} selected{% endif %}>I think I said something off</option>
                     <option value="ask_her_out"{% if tool_config.selected_situation == 'ask_her_out' %} selected{% endif %}>Ask her out</option>
                     <option value="switching_platforms"{% if tool_config.selected_situation == 'switching_platforms' %} selected{% endif %}>Trying to move to another platform</option>
+                    {% include "conversation/partials/guide_situation_options.html" %}
                 </select>
             </div>
 
@@ -186,6 +188,7 @@
                             <option value="reviving_old_chat"{% if tool_config.selected_situation == 'reviving_old_chat' %} selected{% endif %}>I haven't talked to her in a while</option>
                             <option value="recovering_after_cringe"{% if tool_config.selected_situation == 'recovering_after_cringe' %} selected{% endif %}>I think I said something off</option>
                             <option value="switching_platforms"{% if tool_config.selected_situation == 'switching_platforms' %} selected{% endif %}>Trying to move to another platform</option>
+                            {% include "conversation/partials/guide_situation_options.html" %}
                         </select>
                     </div>
                 </div>
@@ -211,6 +214,7 @@
                         <option value="reviving_old_chat"{% if tool_config.selected_situation == 'reviving_old_chat' %} selected{% endif %}>I haven't talked to her in a while</option>
                         <option value="recovering_after_cringe"{% if tool_config.selected_situation == 'recovering_after_cringe' %} selected{% endif %}>I think I said something off</option>
                         <option value="switching_platforms"{% if tool_config.selected_situation == 'switching_platforms' %} selected{% endif %}>Trying to move to another platform</option>
+                        {% include "conversation/partials/guide_situation_options.html" %}
                     </select>
                 </div>
                 {% endif %}
@@ -230,6 +234,7 @@
                     <option value="recovering_after_cringe"{% if tool_config.selected_situation == 'recovering_after_cringe' %} selected{% endif %}>I think I said something off</option>
                     <option value="ask_her_out"{% if tool_config.selected_situation == 'ask_her_out' %} selected{% endif %}>Ask her out</option>
                     <option value="switching_platforms"{% if tool_config.selected_situation == 'switching_platforms' %} selected{% endif %}>Trying to move to another platform</option>
+                    {% include "conversation/partials/guide_situation_options.html" %}
                 </select>
             </div>
 

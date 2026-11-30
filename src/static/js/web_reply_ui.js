@@ -13,6 +13,11 @@
         reviving_old_chat: 'Upload your old conversation so the re-opener references real context and lands naturally.',
         recovering_after_cringe: 'Upload what you sent so the recovery line can reset the vibe without over-apologizing.',
         ask_her_out: 'Upload your recent chat so the invite feels timely, specific, and low-pressure.',
+        confirm_date: 'Add the messages where you agreed on the date, time or place.',
+        end_conversation: 'Add the recent messages and say whether you want to pause or end contact.',
+        ask_for_call: 'Add your recent messages and say when you are free or whether you prefer voice or video.',
+        clarify_date: 'Add the invitation and say whether you would prefer a date or a friendly meetup.',
+        stay_on_app: 'Add the request to switch apps or share numbers. You can remove contact details first.',
         switching_platforms: 'Upload your latest exchange so the move to number or Instagram feels smooth and well-timed.',
     };
     const PICKUP_CONVERSATION_PLACEHOLDERS = {
@@ -21,6 +26,11 @@
         dry_reply: 'You: That rooftop place looked fun, do you go often?\nHer: Lol.',
         left_on_read: 'You: Mini golf rematch this weekend?\nHer: Seen 2 days ago.',
         ask_her_out: 'You: You seem fun in real life too.\nHer: Haha maybe.\nYou: Coffee this Thursday?',
+        confirm_date: 'You: Coffee at Birch tomorrow at 3?\nThem: Sounds good.\nI want to check that the time still works.',
+        end_conversation: 'Them: Tell me more about your trip.\nI enjoyed chatting but want to call it a night.',
+        ask_for_call: 'Them: Looking forward to Saturday.\nI would like to ask for a quick voice call before then.',
+        clarify_date: 'Them: Want to meet for coffee Sunday?\nI would like to check whether they mean it as a date.',
+        stay_on_app: 'Them: Want to swap numbers?\nI would rather keep chatting on the app.',
         spark_interest: 'You: How is your week going?\nHer: Busy but good.',
         she_asked_question: 'Her: What do you do for work?\nYou: I fix broken apps and survive on coffee.',
         feels_like_interview: 'You: Where are you from?\nHer: Chicago.\nYou: What do you do?\nHer: Product design.',
@@ -250,6 +260,12 @@
                 const nextValue = tag.getAttribute('data-situation-tag');
                 setSituationSelection(nextValue);
                 closeCustomScenarioMenu();
+            });
+        });
+
+        document.querySelectorAll('[data-tool-situation]').forEach(function (link) {
+            link.addEventListener('click', function () {
+                setSituationSelection(link.dataset.toolSituation);
             });
         });
 

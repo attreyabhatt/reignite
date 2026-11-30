@@ -10,8 +10,10 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
 
+from seoapp.dating_guides import CALL_SLUG, DATE_OR_HANGOUT_SLUG, STAY_ON_APP_SLUG, DATING_GUIDES
 from seoapp.models import PickupTopic
 from seoapp.organic_guides import NEW_GUIDES, editorial_metadata
+from seoapp.organic_refresh import NOVEMBER_REVIEWED_ON
 from seoapp.checks import publication_settings
 from seoapp.situation_pages import list_situation_pages
 from seoapp.test_search_expansion import PageElements
@@ -95,8 +97,54 @@ class OrganicGrowthTests(TestCase):
         entries = {row.find('{*}loc').text: row.find('{*}lastmod') for row in root}
         self.assertNotIn('https://www.tryagaintext.com/situations/what-to-text-after-a-date/', entries)
         self.assertIn('https://www.tryagaintext.com/about/', entries)
-        self.assertEqual(entries['https://www.tryagaintext.com/situations/what-to-say-next-over-text/'].text, '2026-10-27')
+        self.assertEqual(entries['https://www.tryagaintext.com/situations/what-to-say-next-over-text/'].text, NOVEMBER_REVIEWED_ON)
         self.assertEqual(xml, self.client.get('/sitemap.xml').content)
+
+    def test_targeted_guide_links_select_the_matching_web_scenario(self):
+        for slug, scenario, label in (
+            ('how-to-confirm-a-date-over-text', 'confirm_date', 'Write my confirmation text'),
+            ('how-to-end-a-text-conversation', 'end_conversation', 'Help me end this chat politely'),
+        ):
+            with self.subTest(slug=slug):
+                response = self.client.get(reverse('situation_landing', args=[slug]))
+                self.assertContains(response, 'id="web-tool"')
+                self.assertContains(response, f'data-tool-situation="{scenario}">{label}')
+                self.assertContains(response, f'<option value="{scenario}" selected>', count=2)
+
+        response = self.client.get(reverse('situation_landing', args=['how-to-confirm-a-date-over-text']))
+        sections = response.context['editorial_guide']['sections']
+        cancellations = next(section for section in sections if section['heading'] == 'Respond to changes or a cancellation')
+        self.assertEqual(cancellations['related_guide']['slug'], 'what-to-text-when-she-cancels')
+
+    @override_settings(SEO_GUIDES_PUBLISHED_ON="2026-10-27")
+    def test_dating_guides_render_and_are_linked_and_indexable(self):
+        directory = self.client.get(reverse('situation_index'))
+        sitemap = ElementTree.fromstring(self.client.get(reverse('sitemap_xml')).content)
+        entries = {entry.find('{*}loc').text: entry.findtext('{*}lastmod') for entry in sitemap}
+        before_date = self.client.get(reverse('situation_landing', args=['what-to-text-before-first-date']))
+        after_number = self.client.get(reverse('situation_landing', args=['what-to-text-after-getting-her-number']))
+        for slug, scenario, source in (
+            (CALL_SLUG, 'ask_for_call', before_date),
+            (DATE_OR_HANGOUT_SLUG, 'clarify_date', before_date),
+            (STAY_ON_APP_SLUG, 'stay_on_app', after_number),
+        ):
+            with self.subTest(slug=slug):
+                path = reverse('situation_landing', args=[slug])
+                page = DATING_GUIDES[slug]
+                canonical = 'https://www.tryagaintext.com' + path
+                response = self.client.get(path)
+                self.assertContains(response, page['h1'])
+                self.assertEqual(PageElements(response.content.decode()).canonicals, [canonical])
+                self.assertContains(response, 'Two example conversations')
+                self.assertContains(response, f'data-tool-situation="{scenario}"')
+                self.assertContains(response, f'<option value="{scenario}" selected>', count=2)
+                self.assertContains(directory, f'href="{path}"')
+                self.assertEqual(entries[canonical], page['date_modified'])
+                self.assertNotContains(response, '"datePublished": "2026-10-27"')
+                self.assertIn(slug, {
+                    section['related_guide']['slug'] for section in source.context['editorial_guide']['sections']
+                    if section.get('related_guide')
+                })
 
     def test_organic_publisher_dry_run_backup_restore_and_preserves_later_edits(self):
         topic = PickupTopic.objects.get(category__slug='hobbies', slug='fishing')

@@ -24,6 +24,17 @@
 @media (max-width: 640px) { .guide-examples, .guide-link-grid { grid-template-columns: 1fr; } .guide-quick-answer { padding: 1rem; } }
 
 .guide-tool-link, .guide-context-link a, .editorial-guide a { color: #F2B4C7; text-decoration: underline; text-underline-offset: 3px; }
+.editorial-guide .guide-tool-link--scenario {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    min-height: 44px;
+    margin-top: .75rem;
+    padding: .4rem .85rem;
+    border: 1px solid #F2B4C7;
+    border-radius: 8px;
+    font-weight: 600;
+}
 .product-demo video { width: 100%; height: auto; border-radius: 12px; background: #101218; }
 .editorial-guide > p { margin-bottom: 1.25rem; line-height: 1.75; }
 .product-demo summary { cursor: pointer; color: #F2B4C7; }

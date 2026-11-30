@@ -111,7 +111,7 @@
         </section>
 
         {% if situation_page.guide_content %}
-        {% include "seoapp/partials/editorial_guide.html" with guide=editorial_guide %}
+        {% include "seoapp/partials/editorial_guide.html" with guide=editorial_guide tool_link_label=situation_page.tool_link_label tool_situation=situation_page.situation %}
         {% else %}
         <section class="guide-quick-answer" aria-label="Quick answer and example">
             <p class="guide-eyebrow">What to say</p>
@@ -127,7 +127,7 @@
         {% endif %}
 
         {% include "seoapp/partials/product_demo.html" %}
-        <section id="web-tool" class="situation-tool-layout mb-10" aria-label="Reply help for your conversation">
+        <section id="web-tool" class="situation-tool-layout mb-10" aria-label="Reply help for your conversation" tabindex="-1">
             <div class="pickup-tool-shell">
                 <p class="matte-copy mb-4">Try {{ web_guest_reply_limit }} free generation{{ web_guest_reply_limit|pluralize }}. No account needed. Choose the suggestion that fits your voice.</p>
                 {% include "conversation/partials/reply_tool_block.html" with tool_config=tool_config chat_credits=chat_credits %}

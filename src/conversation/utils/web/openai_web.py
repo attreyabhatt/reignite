@@ -89,6 +89,7 @@ def _build_reply_prompts(
         system_prompt = get_web_reply_prompt(
             conversation,
             custom_instructions=custom_instructions,
+            situation=situation,
         )
         user_prompt = get_web_reply_user_prompt()
 

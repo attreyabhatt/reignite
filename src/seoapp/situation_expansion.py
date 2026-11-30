@@ -3,8 +3,11 @@
 from seoapp.seed_data.search_refresh import example
 
 
-def _section(heading, paragraph, *examples):
-    return {"heading": heading, "paragraphs": [paragraph], "examples": [example(*row) for row in examples]}
+def _section(heading, paragraph, *examples, related_slug=None):
+    section = {"heading": heading, "paragraphs": [paragraph], "examples": [example(*row) for row in examples]}
+    if related_slug:
+        section["related_slug"] = related_slug
+    return section
 
 
 def _guide(slug, heading, description, label, answer, sections, related, situation="stuck_after_reply"):
@@ -133,7 +136,8 @@ _add(
             ("You discussed an activity", "I'd still enjoy visiting that exhibition together. Are you free Sunday afternoon?", "Make clear that you are proposing, not confirming, a plan.")),
         _section("Respond to changes or a cancellation", "Separate a practical conflict from assumptions about interest. Someone may offer another time, need to cancel, or be unable to commit. You can be understanding while also keeping your own plans clear.",
             ("A small time change", "Seven works for me instead. Same place?", "Accept only if the new time actually suits you."),
-            ("They cancel", "Thanks for letting me know. If you'd like to rearrange, send me a day that works for you.", "Leave the next scheduling step with the person who canceled.")),
+            ("They cancel", "Thanks for letting me know. If you'd like to rearrange, send me a day that works for you.", "Leave the next scheduling step with the person who canceled."),
+            related_slug="what-to-text-when-she-cancels"),
         _section("When you do not get confirmation", "Make decisions based on the time and travel involved. One practical follow-up can clarify the situation; repeated 'Are you there?' messages usually add no useful information. State your own cutoff if you need one.",
             ("You need to leave soon", "I need to head out by 5:30 to get there. Please let me know before then if we're still meeting.", "Explain a real logistical deadline without making it a threat."),
             ("The deadline has passed", "I haven't heard back, so I'm making other plans for tonight. We can discuss another day if you'd like.", "Close the uncertainty calmly instead of assuming a meeting is happening.")),

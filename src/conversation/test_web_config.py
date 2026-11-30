@@ -8,7 +8,7 @@ from django.urls import reverse
 from google.genai import types
 
 from conversation.models import WebAppConfig
-from conversation.utils.web import custom_web, image_web
+from conversation.utils.web import custom_web, image_web, openai_web
 
 
 class WebAppConfigAdminTests(TestCase):
@@ -77,6 +77,20 @@ class WebConfiguredModelRoutingTests(TestCase):
             text=text, usage_metadata=None
         )
         return client
+
+    def test_both_reply_providers_use_the_requested_guide_goal(self):
+        for build_prompts in (custom_web._build_prompts, openai_web._build_reply_prompts):
+            for scenario, expected in (
+                ('confirm_date', 'confirm an existing date'),
+                ('end_conversation', 'write a brief, kind closing'),
+                ('ask_for_call', 'short phone or video call before meeting'),
+                ('clarify_date', 'date or a friendly hangout'),
+                ('stay_on_app', 'keeps the conversation on the dating app'),
+            ):
+                with self.subTest(provider=build_prompts.__module__, scenario=scenario):
+                    prompt, _ = build_prompts('you: coffee at three?', scenario, '', '')
+                    self.assertIn(expected, prompt.lower())
+                    self.assertNotIn('playful double-text nudges', prompt)
 
     def test_saved_models_and_thinking_are_used_on_each_generation(self):
         for model, thinking in (

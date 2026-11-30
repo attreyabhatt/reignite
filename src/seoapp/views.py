@@ -28,11 +28,16 @@ def editorial_context(page, related, path, title, description):
     """Attach contextual links without modifying shared editorial dictionaries."""
     guide = dict(page.get("guide_content") or {})
     metadata = editorial_metadata({**guide, **page})
+    original_sections = guide.get("sections", [])
+    linked_slugs = {section.get("related_slug") for section in original_sections}
+    fallback_links = iter(candidate for candidate in related if candidate["slug"] not in linked_slugs)
     sections = []
-    for index, original in enumerate(guide.get("sections", [])):
+    for index, original in enumerate(original_sections):
         section = dict(original)
-        if index < min(3, len(related)):
-            section["related_guide"] = related[index]
+        if section.get("related_slug"):
+            section["related_guide"] = get_situation_page(section["related_slug"])
+        elif index < 3:
+            section["related_guide"] = next(fallback_links, None)
         sections.append(section)
     guide["sections"] = sections
     return {"editorial_guide": guide, "editorial_metadata": metadata,
@@ -172,7 +177,6 @@ def situation_landing(request, slug):
         {
             "situation_page": situation_page,
             "product_demo": DEMOS.get(slug),
-            "early_web_tool": slug == "what-to-say-next-over-text",
             "breadcrumb_json": breadcrumb_json([
                 ("Home", "/"), ("Texting Guides", reverse("situation_index")),
                 (situation_page["h1"], reverse("situation_landing", args=[slug])),

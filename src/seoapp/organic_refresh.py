@@ -8,14 +8,17 @@ from seoapp.seed_data.search_refresh import PICKUP_REFRESH
 from seoapp.seed_data.search_expansion import PICKUP_EXPANSION, _topic
 
 
-def refresh(fields, answer, extra_sections, **overrides):
+NOVEMBER_REVIEWED_ON = "2026-11-30"
+
+
+def refresh(fields, answer, extra_sections, *, modified_on=PREPARED_ON, **overrides):
     fields = deepcopy(fields)
     guide = fields["guide_content"]
     guide["answer"] = answer
     # Editorial dates change only with this reviewed content, never per request.
-    guide["date_modified"] = PREPARED_ON
+    guide["date_modified"] = modified_on
     guide["sections"] = extra_sections + guide["sections"]
-    fields.update(date_modified=PREPARED_ON, **overrides)
+    fields.update(date_modified=modified_on, **overrides)
     return fields
 
 
@@ -28,7 +31,10 @@ SITUATION_REFRESH = {
             ("They mention a plan", "Them: I'm thinking of going to the market.\nYou: I went last month and found a great bread stall. Are you going for food or just a wander?", "Use the personal detail only if it is true."),
             ("They send a photo", "Them: Look at this view.\nYou: That looks peaceful. Did you have to walk far to get there?", "React to what they shared rather than redirecting immediately."),
             ("They say they are busy", "Them: I'm working late tonight.\nYou: Hope it goes smoothly. I'll let you get back to it.", "A useful next reply can close the conversation."),
-        ])], title="What to Say Next Over Text: Examples & Reply Help | TryAgainText"),
+        ])], modified_on=NOVEMBER_REVIEWED_ON,
+        title="What Should I Say Next Over Text? Examples & AI Reply Help | TryAgainText",
+        h1="What Should I Say Next Over Text?",
+        meta_description="See what to say next when someone sends a short reply, shares a story or mentions plans. Try the AI reply tool for your own conversation."),
     "how-to-confirm-a-date-over-text": refresh(
         {"guide_content": NEW_SITUATION_PAGES["how-to-confirm-a-date-over-text"]["guide_content"]},
         "Send one short message with the day, time and place: 'Looking forward to tomorrow. Still good for seven at the cafe on King Street?' Confirm close enough to resolve practical details, and leave room for an honest change of plan.",
@@ -37,9 +43,11 @@ SITUATION_REFRESH = {
             ("Later today", "Hi! Looking forward to seeing you at two. I'll meet you outside the main entrance.", "A settled plan may only need a useful meeting detail."),
             ("The time is missing", "Would six on Thursday work for dinner? We haven't fixed a time yet.", "Ask directly rather than calling an incomplete plan confirmed."),
             ("No answer and you need to leave soon", "I haven't heard back, so I'll make other plans if we haven't confirmed by five. Let me know if another day works better.", "Choose a practical cutoff; do not send repeated demands for a response."),
-        ])], title="How to Confirm a Date Over Text: Clear Message Examples | TryAgainText",
-        h1="How to Confirm a Date Over Text: Clear Message Examples",
-        meta_description="Confirm a date for tomorrow or today with clear text examples. Handle vague plans, meeting details and an unanswered confirmation without repeated follow-ups."),
+        ])], modified_on=NOVEMBER_REVIEWED_ON,
+        title="How to Confirm a Date Over Text: First-Date Message Examples | TryAgainText",
+        h1="How to Confirm a Date Over Text",
+        meta_description="Confirm a first date with a short text that checks the time and place. See messages for tonight, tomorrow and plans that still need an answer.",
+        situation="confirm_date", tool_link_label="Write my confirmation text"),
     "how-to-end-a-text-conversation": refresh(
         {"guide_content": NEW_SITUATION_PAGES["how-to-end-a-text-conversation"]["guide_content"]},
         "End with a short, clear closing: 'I've enjoyed talking, but I'm heading to bed. Good night!' If you are only pausing, say so; if you do not want further contact, do not promise to talk later.",
@@ -47,9 +55,56 @@ SITUATION_REFRESH = {
             ("The topic has finished", "Thanks for explaining that. Enjoy the rest of your evening!", "There is no need to manufacture another question."),
             ("You need to concentrate", "I'm putting my phone away to finish this. I'll check in tomorrow if you're around.", "Promise tomorrow only if you intend to follow through."),
             ("You are not interested", "I don't feel the connection I'm looking for, so I won't continue dating. Wishing you well.", "A clear refusal is kinder than a false pause."),
-        ])], title="How to End a Text Conversation: Polite Closing Examples | TryAgainText",
+        ])], modified_on=NOVEMBER_REVIEWED_ON,
+        title="How to End a Text Conversation Politely: What to Say | TryAgainText",
         h1="How to End a Text Conversation: Polite Closing Examples",
-        meta_description="End a text conversation naturally, pause when you are busy or decline further contact. Find polite closing messages and examples of clear boundaries."),
+        meta_description="End a text conversation naturally, pause when you are busy or decline further contact. Find polite closing messages and examples of clear boundaries.",
+        situation="end_conversation", tool_link_label="Help me end this chat politely"),
+    "what-to-text-after-getting-her-number": refresh(
+        {"guide_content": {"sections": []}},
+        "Start by saying who you are and where you met. Add one detail from your conversation that makes the text easy to recognize. Send it when you have a moment to talk, especially if you agreed to text that day.",
+        [
+            section("You met in person", "Mention the place or person that connects you. A short first text gives them enough context to save your number and reply when they can.", [
+                ("After a friend's dinner", "Hey, it's Maya from Jen's dinner. I made it home with the leftover cake. It was really nice talking with you.", "A shared detail makes the text easy to place."),
+                ("After an event", "Hi, it's Sam from the print fair. Glad we swapped numbers. I found the artist I was trying to remember. Want me to send you the link?", "Offer something you already talked about."),
+            ]),
+            section("You moved from a dating app to texting", "Say which app you were using, then pick up one thread from the chat. If you already agreed to a date, use the first text to identify yourself and confirm any detail that still matters.", [
+                ("Pick up the app conversation", "Hey, it's Sam from Hinge. I tried the taco place you recommended. You were right about the salsa.", "A callback makes the move from one inbox to another feel natural."),
+                ("You already made plans", "Hi, it's Maya from Bumble. Looking forward to coffee on Saturday. I'll text you here if my train is running late.", "Use the details you both agreed to."),
+            ], related_slug="what-to-say-when-a-match-asks-for-your-number"),
+            section("Pick up the conversation you were already having", "Bring back one story, recommendation or shared joke. If they asked for something, the first text can simply deliver it.", [
+                ("Send what you promised", "Hey, it's Sam. Here's the map for that riverside walk we talked about. The bakery is just past the footbridge.", "Delivering a promised link gives the text a clear reason."),
+                ("Share a genuine update", "It's Maya from the pottery class. Update on the mug: the handle survived the kiln. How did yours turn out?", "A real update gives both of you something easy to talk about."),
+            ]),
+            {"heading": "When they haven't replied", "paragraphs": [
+                "Give them time. If the message included an agreed plan, one practical check-in near the time can help. If it was a casual hello, leave room for them to reply when they want to.",
+            ], "examples": []},
+        ], modified_on=NOVEMBER_REVIEWED_ON,
+        title="What to Text After Getting Her Number: First-Message Examples | TryAgainText",
+        h1="What to Text After Getting Her Number",
+        meta_description="See first-text examples after getting her number in person or on a dating app. Introduce yourself, pick up the conversation or confirm a plan.",
+        related_slugs=["what-to-say-next-over-text", "how-to-confirm-a-date-over-text", "what-to-text-after-left-on-read"]),
+    "what-to-text-when-she-cancels": refresh(
+        {"guide_content": {"sections": []}},
+        "Acknowledge the cancellation and reply to any alternative she offers. If she hasn't suggested another time and you still want to meet, you can leave the next step with her.",
+        [
+            section("She cancels and offers another day", "If you're still interested, say whether the alternative works. Confirm the time or place if either is still open.", [
+                ("The new day works", "Thanks for letting me know. Sunday works for me. Same cafe at two?", "Confirm the one detail you still need."),
+                ("You can't make the alternative", "I can't do Sunday, but I could meet on Tuesday after work. Would that suit you?", "Offer one time you're actually available."),
+            ]),
+            section("She cancels without a new plan", "A brief acknowledgment is enough. If you'd like to meet another time, give her a clear opening to get back to you.", [
+                ("Leave the next step open", "Thanks for telling me. If you'd like to try another day, let me know when you're free.", "You show interest and leave space for her to decide."),
+                ("You're already on your way", "Thanks for the heads-up. I'm already near the cafe, so I'll grab a coffee and head home.", "Say what you're doing so the practical details are clear."),
+            ]),
+            section("The plans keep falling through", "If repeated cancellations mean you no longer want to keep an evening open, say so plainly. A polite sentence can close the loop.", [
+                ("Leave the scheduling to her", "It seems hard to find a time right now. I'll leave it with you to suggest a day that works.", "You can stop proposing times while leaving the invitation open."),
+                ("You'd rather stop trying to meet", "I don't think our schedules are lining up, so I'm going to leave it here. Take care.", "Use this when you've decided to stop making plans."),
+            ]),
+        ], modified_on=NOVEMBER_REVIEWED_ON,
+        title="What to Text When She Cancels a Date: Reply Examples | TryAgainText",
+        h1="What to Text When She Cancels a Date",
+        meta_description="See what to text when she cancels a date, offers another time or leaves plans open. Find examples for last-minute and repeat cancellations.",
+        related_slugs=["how-to-reschedule-a-date-over-text", "how-to-confirm-a-date-over-text", "how-to-end-a-text-conversation", "how-to-respond-to-im-busy-text"]),
     "how-to-respond-to-a-compliment-over-text": refresh(
         {"guide_content": NEW_SITUATION_PAGES["how-to-respond-to-a-compliment-over-text"]["guide_content"]},
         "Start with thank you, then choose the warmth you actually feel. 'Thank you, that made me smile' accepts a compliment without requiring you to flirt. If the attention is unwanted, you can set a boundary instead.",
