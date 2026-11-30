@@ -22,6 +22,7 @@ from conversation.utils.reignite_gpt import generate_reignite_comeback
 from reignitehome.models import ContactMessage, MarketingClickEvent, TrialIP
 from reignitehome.seo import public_url
 from reignitehome.utils.ip_check import get_client_ip
+from seoapp import text_rewrites
 from seoapp.models import PickupCategory, PickupTopic
 from seoapp.situation_pages import list_situation_pages
 from seoapp.organic_guides import editorial_metadata
@@ -281,6 +282,16 @@ def home(request):
 
     if request.user.is_authenticated:
         return redirect('conversation_home')
+    title = "AI Text Reply Generator for Dating & DMs | TryAgainText"
+    description = (
+        "Get three AI reply ideas for a dating chat or DM. Paste the conversation or upload a "
+        "screenshot, or see a sample reply without an account."
+    )
+    context.update({
+        "canonical_url": public_url(),
+        "og_title": title,
+        "og_description": description,
+    })
     context["featured_topics"] = featured_topics()
     context["next_step_guides"] = next_step_guides()
     return render(request, 'home.html',context)
@@ -365,6 +376,7 @@ def sitemap_xml(request):
     ]
 
     entries = [{"loc": url} for url in absolute_urls]
+    entries.append({"loc": public_url(reverse("dating_text_rewrites")), "lastmod": text_rewrites.REVIEWED_ON})
     for page in list_situation_pages():
         entries.append({"loc": public_url(reverse("situation_landing", args=[page["slug"]])),
                         "lastmod": editorial_metadata(page).get("date_modified")})

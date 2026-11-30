@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ og_title }}{% endblock head_title %}
+{% block meta_description %}{{ meta_description }}{% endblock meta_description %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ article_json|safe }}</script>
+<script type="application/ld+json">{{ breadcrumb_json|safe }}</script>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="matte-shell py-12 sm:py-14">
+    <article class="editorial-guide mx-auto max-w-5xl px-4 sm:px-6">
+        <header class="mb-8">
+            <h1 class="matte-headline text-3xl sm:text-4xl font-bold mb-3">{{ title }}</h1>
+            <p class="matte-copy mb-4">See how a small edit can make an opener more specific, a plan easier to confirm, or a boundary clearer. The conversations are fictional.</p>
+            <p class="guide-example-note">By <a href="{% url 'about' %}">{{ editorial_metadata.author.name }}</a> &middot;
+                Updated <time datetime="{{ editorial_metadata.date_modified }}">{{ editorial_metadata.date_modified }}</time></p>
+        </header>
+        <nav class="guide-contents" aria-label="Text rewrite examples">
+            {% for example in examples %}<a href="#{{ example.slug }}">{{ example.title }}</a>{% endfor %}
+        </nav>
+        {% for example in examples %}
+        <section id="{{ example.slug }}" class="guide-section">
+            <h2 class="matte-headline">{{ example.title }}</h2>
+            <p>{{ example.context }}</p>
+            <div class="guide-examples">
+                <div class="guide-example">
+                    <h3>Before</h3>
+                    <blockquote>{{ example.before }}</blockquote>
+                </div>
+                <div class="guide-example">
+                    <h3>After</h3>
+                    <blockquote>{{ example.after }}</blockquote>
+                </div>
+            </div>
+            <p><strong>What changed</strong> &middot; {{ example.why }}</p>
+        </section>
+        {% endfor %}
+        <nav class="guide-contents" aria-label="More texting help">
+            <a href="{% url 'home' %}#try">Try the reply tool with your own conversation</a>
+            <a href="{% url 'situation_index' %}">Browse all texting guides</a>
+        </nav>
+    </article>
+</div>
+{% endblock content %}

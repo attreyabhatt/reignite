@@ -10,6 +10,7 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils.html import escape
 
+from seoapp import text_rewrites
 from seoapp.dating_guides import CALL_SLUG, DATE_OR_HANGOUT_SLUG, STAY_ON_APP_SLUG, DATING_GUIDES
 from seoapp.models import PickupTopic
 from seoapp.organic_guides import NEW_GUIDES, editorial_metadata
@@ -145,6 +146,32 @@ class OrganicGrowthTests(TestCase):
                     section['related_guide']['slug'] for section in source.context['editorial_guide']['sections']
                     if section.get('related_guide')
                 })
+
+    def test_homepage_describes_the_reply_tool_and_offers_a_native_example(self):
+        response = self.client.get(reverse('home'), {'utm_source': 'test'})
+        self.assertContains(response, '<title>AI Text Reply Generator for Dating &amp; DMs | TryAgainText</title>')
+        self.assertContains(response, '<summary>Try an example</summary>', count=1)
+        self.assertContains(response, 'Fictional chat and sample replies')
+        self.assertEqual(PageElements(response.content.decode()).canonicals, ['https://www.tryagaintext.com/'])
+
+    def test_rewrites_have_shareable_sections_and_a_canonical_sitemap_entry(self):
+        path = reverse('dating_text_rewrites')
+        canonical = 'https://www.tryagaintext.com' + path
+        response = self.client.get(path, {'utm_source': 'test'})
+        elements = PageElements(response.content.decode())
+        self.assertEqual(elements.canonicals, [canonical])
+        self.assertContains(response, '"@type": "Article"')
+        self.assertContains(response, '<h3>Before</h3>', count=10)
+        self.assertContains(response, '<h3>After</h3>', count=10)
+        self.assertEqual(len(elements.ids), len(set(elements.ids)))
+        for example in text_rewrites.EXAMPLES:
+            self.assertIn(example['slug'], elements.ids)
+            self.assertIn('#' + example['slug'], elements.links)
+        self.assertContains(self.client.get(reverse('situation_index')), f'href="{path}"')
+        self.assertContains(self.client.get('/situations/what-to-say-next-over-text/'), f'href="{path}"')
+        sitemap = ElementTree.fromstring(self.client.get(reverse('sitemap_xml')).content)
+        entries = {entry.find('{*}loc').text: entry.findtext('{*}lastmod') for entry in sitemap}
+        self.assertEqual(entries[canonical], text_rewrites.REVIEWED_ON)
 
     def test_organic_publisher_dry_run_backup_restore_and_preserves_later_edits(self):
         topic = PickupTopic.objects.get(category__slug='hobbies', slug='fishing')

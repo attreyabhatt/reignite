@@ -63,6 +63,7 @@
 
         <nav aria-label="Guide topics" class="flex flex-wrap gap-4 mb-8">
             {% for group in situation_groups %}<a class="guide-cta" href="#{{ group.key }}">{{ group.title }}</a>{% endfor %}
+            <a class="guide-cta" href="{% url 'dating_text_rewrites' %}">10 Dating Texts Rewritten</a>
         </nav>
         {% for group in situation_groups %}
         <section id="{{ group.key }}" class="mb-8">

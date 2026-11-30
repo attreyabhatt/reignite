@@ -1,7 +1,8 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block head_title %}Not sure what to text back? | TryAgainText{% endblock head_title %}
+{% block head_title %}{{ og_title }}{% endblock head_title %}
+{% block meta_description %}{{ og_description }}{% endblock meta_description %}
 
 {% block extra_head %}
 <style>
@@ -89,6 +90,37 @@
         font-size: .9rem;
         letter-spacing: .01em;
     }
+
+    .home-reply-example {
+        max-width: 36rem;
+        margin-top: .75rem;
+    }
+
+    .home-reply-example summary {
+        width: fit-content;
+        min-height: 44px;
+        padding: .6rem .85rem;
+        border: 1px solid var(--matte-border);
+        border-radius: .75rem;
+        color: #F2B4C7;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .home-reply-example summary:focus-visible {
+        outline: 2px solid #F2B4C7;
+        outline-offset: 3px;
+    }
+
+    .home-example-panel {
+        margin-top: .75rem;
+        padding: 1rem;
+    }
+
+    .home-example-panel dl, .home-example-panel ol { margin-block: .6rem .85rem; }
+    .home-example-panel dd { margin-bottom: .5rem; }
+    .home-example-panel ol { padding-left: 1.3rem; list-style: decimal; }
+    .home-example-panel li + li { margin-top: .5rem; }
 
     .home-phone-column {
         position: relative;
@@ -451,6 +483,7 @@
                         <a href="#try" class="matte-btn-primary home-hero-btn no-underline">Get my next reply</a>
                     </div>
                     <p class="android-app-hero-note">{{ web_guest_reply_limit }} free generation{{ web_guest_reply_limit|pluralize }} to try. No account needed.</p>
+                    {% include "conversation/partials/home_reply_example.html" %}
                 </div>
                 <div class="home-phone-column">
                     <div class="home-phone-glow"></div>

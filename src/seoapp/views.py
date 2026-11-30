@@ -10,6 +10,7 @@ from reignitehome.models import TrialIP
 from reignitehome.utils.ip_check import get_client_ip
 from django.db.models import Count, Q
 
+from seoapp import text_rewrites
 from seoapp.models import PickupCategory, PickupTopic
 from reignitehome.seo import article_json, breadcrumb_json, public_url
 from seoapp.organic_guides import REDIRECTS, editorial_metadata
@@ -147,6 +148,27 @@ def situation_index(request):
         }
     )
     return render(request, "seoapp/situations/index.html", context)
+
+
+@require_http_methods(["GET", "HEAD"])
+def dating_text_rewrites(request):
+    path = reverse("dating_text_rewrites")
+    metadata = editorial_metadata({"date_modified": text_rewrites.REVIEWED_ON})
+    return render(request, "seoapp/situations/rewrites.html", {
+        "title": text_rewrites.TITLE,
+        "meta_description": text_rewrites.DESCRIPTION,
+        "canonical_url": public_url(path),
+        "og_title": text_rewrites.TITLE + " | TryAgainText",
+        "og_description": text_rewrites.DESCRIPTION,
+        "examples": text_rewrites.EXAMPLES,
+        "editorial_metadata": metadata,
+        "article_json": article_json(text_rewrites.TITLE, text_rewrites.DESCRIPTION, path, metadata),
+        "breadcrumb_json": breadcrumb_json([
+            ("Home", "/"),
+            ("Texting Guides", reverse("situation_index")),
+            (text_rewrites.TITLE, path),
+        ]),
+    })
 
 
 @require_http_methods(["GET"])
