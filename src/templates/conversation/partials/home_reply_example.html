@@ -1,4 +1,4 @@
-<details id="home-reply-example" class="home-reply-example">
+<details id="home-reply-demo" class="home-reply-example">
     <summary>Try an example</summary>
     <div class="matte-card-tight home-example-panel">
         <p class="guide-example-note">Fictional chat and sample replies</p>
@@ -17,3 +17,21 @@
         <a class="guide-tool-link" href="#try">Use the tool with your chat</a>
     </div>
 </details>
+{% if web_analytics_enabled %}
+<script>
+    (function () {
+        const example = document.getElementById('home-reply-demo');
+        const storageKey = 'tat_home_reply_example_opened';
+        let recorded = false;
+        example.addEventListener('toggle', function () {
+            if (!example.open || recorded || typeof window.gtag !== 'function') return;
+            recorded = true;
+            try {
+                if (sessionStorage.getItem(storageKey)) return;
+                sessionStorage.setItem(storageKey, '1');
+            } catch (_) {}
+            window.gtag('event', 'reply_example_opened', {landing_path: '/'});
+        });
+    })();
+</script>
+{% endif %}

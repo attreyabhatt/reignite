@@ -1,6 +1,6 @@
 (function () {
     'use strict';
-    const allowed = new Set(['reply_generated', 'sign_up', 'copy_suggestion', 'reply_example_opened']);
+    const allowed = new Set(['reply_generated', 'sign_up', 'copy_suggestion']);
     const fields = new Set(['event_id', 'landing_path', 'acquisition_source', 'acquisition_medium']);
     const seen = new Set();
     const storageKey = 'tat_analytics_events_v1';
@@ -27,12 +27,6 @@
         track('reply_generated', event.detail && (event.detail.value || event.detail));
     });
     document.addEventListener('DOMContentLoaded', function () {
-        const example = document.getElementById('home-reply-example');
-        example?.addEventListener('toggle', function () {
-            if (example.open) {
-                track('reply_example_opened', {event_id: 'homepage-pottery-example', landing_path: '/'});
-            }
-        });
         const queue = document.getElementById('web-analytics-events');
         if (!queue) return;
         try {

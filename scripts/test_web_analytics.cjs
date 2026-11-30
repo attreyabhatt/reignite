@@ -3,16 +3,19 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 const code = fs.readFileSync('src/static/js/web_analytics.js', 'utf8');
+const exampleCode = fs.readFileSync('src/templates/conversation/partials/home_reply_example.html', 'utf8')
+  .match(/<script>([\s\S]*?)<\/script>/)[1];
 
 function runtime(storage = {}, queue = [], example = null) {
   const calls = [], listeners = {};
   const context = {window: {gtag: (...args) => calls.push(args)},
     document: {addEventListener: (name, fn) => {listeners[name] = fn;},
-      getElementById: id => id === 'home-reply-example' ? example :
+      getElementById: id => id === 'home-reply-demo' ? example :
         id === 'web-analytics-events' ? {textContent: JSON.stringify(queue)} : null},
     sessionStorage: {getItem: key => storage[key] || null,
       setItem: (key, value) => {storage[key] = value;}}};
   vm.runInNewContext(code, context);
+  if (example) vm.runInNewContext(exampleCode, context);
   return {context, calls, listeners, track: context.window.webAnalytics.track};
 }
 
@@ -51,7 +54,6 @@ test('opening the fictional example tracks once per tab session as its own event
   const storage = {}, toggle = {};
   const example = {open: false, addEventListener: (name, callback) => {toggle[name] = callback;}};
   const first = runtime(storage, [], example);
-  first.listeners.DOMContentLoaded();
   toggle.toggle();
   assert.equal(first.calls.length, 0);
   example.open = true;
@@ -59,9 +61,8 @@ test('opening the fictional example tracks once per tab session as its own event
   toggle.toggle();
   assert.equal(first.calls.length, 1);
   assert.equal(first.calls[0][1], 'reply_example_opened');
-  assert.deepEqual(Object.keys(first.calls[0][2]).sort(), ['event_id', 'landing_path']);
+  assert.deepEqual(Object.keys(first.calls[0][2]), ['landing_path']);
   const second = runtime(storage, [], example);
-  second.listeners.DOMContentLoaded();
   toggle.toggle();
   assert.equal(second.calls.length, 0);
 });
