@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.core.cache import cache
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
 from django.utils.html import escape
@@ -52,6 +52,19 @@ class ContinuationTests(TestCase):
         self.assertContains(response, "Continue this conversation")
         self.assertEqual(self.mock.call_count, 3)
         self.assertEqual(WebConversionEvent.objects.filter(kind="generated").count(), 3)
+
+    @override_settings(WEB_ANALYTICS_ENABLED=True)
+    def test_rewrites_retains_the_editorial_landing_through_generation(self):
+        path = reverse("dating_text_rewrites")
+        article = self.client.get(path, {"utm_source": "dates_and_mates", "utm_medium": "email",
+                                         "private_query": "discard-this"})
+        self.assertEqual(article.context["analytics_location"], f"https://www.tryagaintext.com{path}")
+        self.assertEqual(article.context["analytics_campaign_source"], "dates_and_mates")
+        self.client.get(reverse("situation_landing", args=["what-to-say-next-over-text"]))
+        self.generate()
+        event = WebConversionEvent.objects.get(kind="generated")
+        self.assertEqual((event.landing_path, event.acquisition_source, event.acquisition_medium),
+                         (path, "dates_and_mates", "email"))
 
     def test_signup_restores_once_and_links_guest_events_without_another_charge(self):
         self.generate()

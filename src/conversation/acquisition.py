@@ -11,10 +11,21 @@ PENDING_KEY = "web_analytics_pending"
 PUBLIC_ROUTES = {"home", "about", "situation_index", "situation_landing", "pickup_lines_index",
                  "pickup_category_detail", "pickup_line_detail", "glossary", "pricing",
                  "privacy_policy", "terms_and_conditions", "refund_policy", "contact", "safety_standards",
-                 "screenclean_privacy_policy", "delete_account_request"}
+                 "screenclean_privacy_policy", "delete_account_request", "dating_text_rewrites",
+                 "reply_decision_guide", "first_date_texting_checklist"}
 SOURCES = {"google", "bing", "duckduckgo", "yahoo", "ecosia", "instagram", "youtube",
            "tiktok", "reddit", "newsletter", "chatgpt", "perplexity"}
 MEDIUMS = {"organic", "organic_social", "referral", "email", "cpc", "ai_assistant"}
+EDITORIAL_SOURCES = {"dates_and_mates", "james_preece", "nick_notas"}
+
+
+def tagged_source_medium(request):
+    source, medium = request.GET.get("utm_source", ""), request.GET.get("utm_medium", "")
+    if (source in SOURCES and medium in MEDIUMS) or (
+        source in EDITORIAL_SOURCES and medium in {"email", "referral"}
+    ):
+        return source, medium
+    return "", ""
 
 
 def public_path(value):
@@ -43,8 +54,8 @@ def public_path(value):
 
 
 def source_medium(request):
-    source, medium = request.GET.get("utm_source", ""), request.GET.get("utm_medium", "")
-    if source in SOURCES and medium in MEDIUMS:
+    source, medium = tagged_source_medium(request)
+    if source:
         return source, medium
     try:
         host = (urlsplit(request.headers.get("Referer", "")).hostname or "").lower()
@@ -106,7 +117,8 @@ def analytics_context(request):
     path = public_path(request.path)
     if not path:
         path = "/conversations/" if request.path.startswith("/conversations/") else "/accounts/"
-    return {"analytics_location": settings.PUBLIC_SITE_URL + path,
+    campaign_source, campaign_medium = tagged_source_medium(request)
+    return {"analytics_location": settings.PUBLIC_SITE_URL + path, "analytics_path": path,
             "analytics_referrer": {
                 "google": "https://www.google.com/", "bing": "https://www.bing.com/",
                 "yahoo": "https://search.yahoo.com/", "duckduckgo": "https://duckduckgo.com/",
@@ -115,7 +127,7 @@ def analytics_context(request):
                 "instagram": "https://www.instagram.com/", "youtube": "https://www.youtube.com/",
                 "tiktok": "https://www.tiktok.com/",
             }.get(source_medium(request)[0], ""),
-            "analytics_campaign_source": request.GET.get("utm_source") if request.GET.get("utm_source") in SOURCES and request.GET.get("utm_medium") in MEDIUMS else "",
-            "analytics_campaign_medium": request.GET.get("utm_medium") if request.GET.get("utm_source") in SOURCES and request.GET.get("utm_medium") in MEDIUMS else "",
+            "analytics_campaign_source": campaign_source,
+            "analytics_campaign_medium": campaign_medium,
             "analytics_acquisition": request.session.get(SESSION_KEY, {}),
             "web_analytics_events": pending}
