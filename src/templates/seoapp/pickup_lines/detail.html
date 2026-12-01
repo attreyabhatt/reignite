@@ -145,7 +145,18 @@
                 {{ pickup_heading.tail }}
             </h1>
             <p class="pickup-hero-copy">{{ pickup_topic.seo_intro }}</p>
+            {% if show_hinge_builder %}<p class="mt-4"><a class="guide-tool-link" href="#hinge-answer-builder">Build a Hinge prompt answer</a></p>{% endif %}
         </section>
+
+        {% if show_instagram_choices %}
+        <nav class="guide-link-grid mb-7" aria-label="Choose an Instagram message">
+            <a href="#web-tool" data-reply-entry="instagram_message_type" data-tool-situation="just_matched"><strong>First DM</strong><span>Write an opener based on their profile.</span></a>
+            <a href="{% url 'situation_landing' 'how-to-reply-to-instagram-story' %}"><strong>Story reply</strong><span>Pick a real detail from what they posted.</span></a>
+            <a href="{% url 'situation_landing' 'what-to-say-next-over-text' %}"><strong>They replied</strong><span>Build on what they said.</span></a>
+        </nav>
+        {% endif %}
+
+        {% if show_hinge_builder %}{% include "seoapp/partials/hinge_answer_builder.html" %}{% endif %}
 
         {% if early_web_tool and not pickup_topic.guide_content %}
         <section id="web-tool" class="pickup-tool-shell mb-7" aria-label="Personalize your next message">
@@ -155,7 +166,7 @@
         {% endif %}
 
         {% if pickup_topic.guide_content %}
-        {% include "seoapp/partials/editorial_guide.html" with guide=editorial_guide %}
+        {% include "seoapp/partials/editorial_guide.html" with guide=editorial_guide tool_situation=tool_config.selected_situation %}
         {% include "seoapp/partials/product_demo.html" %}
         {% if not pickup_topic.guide_content.hide_tool %}
         <section id="web-tool" class="pickup-tool-shell mb-7" aria-label="Personalize your next message">
@@ -175,6 +186,9 @@
                 </li>
                 {% endfor %}
             </ol>
+            {% if tool_link_label and not early_web_tool %}
+            <p class="mt-4"><a href="#web-tool" class="guide-tool-link" data-reply-entry="pickup_examples" data-tool-situation="just_matched">{{ tool_link_label }}</a></p>
+            {% endif %}
         </section>
 
         {% if not early_web_tool %}

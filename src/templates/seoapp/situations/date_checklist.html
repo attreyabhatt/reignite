@@ -1,0 +1,18 @@
+{% extends "seoapp/situations/resource_base.html" %}
+
+{% block resource_body %}
+<nav class="guide-contents" aria-label="Checklist sections">
+    {% for item in resource.items %}<a href="#{{ item.slug }}">{{ item.title }}</a>{% endfor %}
+</nav>
+{% for item in resource.items %}
+<section class="guide-section" id="{{ item.slug }}">
+    <h2 class="matte-headline">{{ item.title }}</h2>
+    <p>{{ item.check }}</p>
+    <div class="guide-example">
+        <h3>Example text</h3>
+        <blockquote>{{ item.message }}</blockquote>
+    </div>
+    <p class="mt-3"><a class="guide-tool-link" href="{% url 'situation_landing' item.guide %}">More examples for this step</a></p>
+</section>
+{% endfor %}
+{% endblock resource_body %}

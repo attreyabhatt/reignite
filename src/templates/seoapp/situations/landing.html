@@ -181,7 +181,11 @@
             <h2 class="text-2xl font-bold matte-headline mb-4">Related Situation Guides</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
                 {% if situation_page.slug == 'what-to-say-next-over-text' %}
+                <a href="{% url 'reply_decision_guide' %}" class="matte-card-tight p-4 text-sm no-underline text-brand-text hover:border-[#FF2D6D]">Should You Reply, Clarify, or Wait?</a>
                 <a href="{% url 'dating_text_rewrites' %}" class="matte-card-tight p-4 text-sm no-underline text-brand-text hover:border-[#FF2D6D]">10 Dating Texts Rewritten</a>
+                {% endif %}
+                {% if situation_page.cluster == 'dating' %}
+                <a href="{% url 'first_date_texting_checklist' %}" class="matte-card-tight p-4 text-sm no-underline text-brand-text hover:border-[#FF2D6D]">First-Date Texting Checklist</a>
                 {% endif %}
                 {% for page in related_pages %}
                 <a href="{% url 'situation_landing' page.slug %}" class="matte-card-tight p-4 text-sm no-underline text-brand-text hover:border-[#FF2D6D]">

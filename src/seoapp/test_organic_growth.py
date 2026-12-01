@@ -173,6 +173,41 @@ class OrganicGrowthTests(TestCase):
         entries = {entry.find('{*}loc').text: entry.findtext('{*}lastmod') for entry in sitemap}
         self.assertEqual(entries[canonical], text_rewrites.REVIEWED_ON)
 
+    @override_settings(WEB_ANALYTICS_ENABLED=True)
+    def test_new_resources_render_link_and_keep_their_analytics_path(self):
+        directory = self.client.get(reverse('situation_index'))
+        sitemap = self.client.get(reverse('sitemap_xml'))
+        for name, heading in (
+            ('reply_decision_guide', 'Should You Reply, Clarify, or Wait?'),
+            ('first_date_texting_checklist', 'First-Date Texting Checklist'),
+        ):
+            with self.subTest(name=name):
+                path = reverse(name)
+                page = self.client.get(path)
+                canonical = 'https://www.tryagaintext.com' + path
+                self.assertContains(page, heading)
+                self.assertEqual(PageElements(page.content.decode()).canonicals, [canonical])
+                self.assertEqual(page.context['analytics_location'], canonical)
+                self.assertContains(directory, f'href="{path}"')
+                self.assertContains(sitemap, f'<loc>{canonical}</loc>')
+
+    def test_priority_content_uses_the_matching_tool_or_builder(self):
+        for slug, scenario in (
+            ('how-to-respond-to-a-compliment-over-text', 'reply_to_compliment'),
+            ('how-to-respond-to-dry-texts', 'dry_reply'),
+        ):
+            with self.subTest(slug=slug):
+                guide = self.client.get(reverse('situation_landing', args=[slug]))
+                self.assertContains(guide, f'data-reply-entry="guide_intro" data-tool-situation="{scenario}"')
+                self.assertContains(guide, f'<option value="{scenario}" selected>')
+        instagram = self.client.get(reverse('pickup_line_detail', args=['dating-apps', 'instagram-dm-opener']))
+        hinge = self.client.get(reverse('pickup_line_detail', args=['dating-apps', 'hinge-prompt-answers']))
+        pilates = self.client.get(reverse('pickup_line_detail', args=['hobbies', 'pilates']))
+        self.assertContains(instagram, 'aria-label="Choose an Instagram message"')
+        self.assertContains(hinge, 'id="hinge-answer-builder"')
+        self.assertNotContains(hinge, 'id="chatForm"')
+        self.assertContains(pilates, 'data-reply-entry="pickup_examples"')
+
     def test_organic_publisher_dry_run_backup_restore_and_preserves_later_edits(self):
         topic = PickupTopic.objects.get(category__slug='hobbies', slug='fishing')
         unrelated = PickupTopic.objects.get(category__slug='hobbies', slug='cooking')

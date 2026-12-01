@@ -1,0 +1,23 @@
+{% extends "seoapp/situations/resource_base.html" %}
+
+{% block resource_body %}
+<h2 class="matte-headline text-2xl font-bold mb-4">Choose what happened in your chat</h2>
+<div class="space-y-3">
+    {% for item in resource.items %}
+    <details class="matte-card-tight p-4"{% if forloop.first %} open{% endif %}>
+        <summary class="matte-headline font-semibold cursor-pointer min-h-[2.75rem] py-2">{{ item.title }}</summary>
+        <p class="mt-3 font-semibold">{{ item.action }}</p>
+        <p class="matte-copy mt-2">{{ item.context }}</p>
+        {% if item.message %}
+        <label class="block mt-3 mb-1 text-sm matte-copy" for="decision-example-{{ forloop.counter }}">Fictional example to adapt</label>
+        <textarea id="decision-example-{{ forloop.counter }}" class="matte-textarea w-full" rows="3">{{ item.message }}</textarea>
+        {% endif %}
+        <p class="matte-copy mt-2">{{ item.reason }}</p>
+        <p class="flex flex-wrap gap-4 mt-3">
+            <a class="guide-tool-link" href="{% url 'situation_landing' item.guide %}">Read more examples</a>
+            {% if item.tool %}<a class="guide-tool-link" href="{% url 'situation_landing' item.guide %}#web-tool" data-reply-entry="decision_guide" data-tool-situation="{{ item.scenario }}">Try with my own chat</a>{% endif %}
+        </p>
+    </details>
+    {% endfor %}
+</div>
+{% endblock resource_body %}

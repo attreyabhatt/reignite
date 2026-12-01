@@ -10,7 +10,7 @@ from reignitehome.models import TrialIP
 from reignitehome.utils.ip_check import get_client_ip
 from django.db.models import Count, Q
 
-from seoapp import text_rewrites
+from seoapp import growth_resources, text_rewrites
 from seoapp.models import PickupCategory, PickupTopic
 from reignitehome.seo import article_json, breadcrumb_json, public_url
 from seoapp.organic_guides import REDIRECTS, editorial_metadata
@@ -171,6 +171,28 @@ def dating_text_rewrites(request):
     })
 
 
+@require_http_methods(["GET", "HEAD"])
+def growth_resource(request, route_name):
+    resource, template = {
+        "reply_decision_guide": (growth_resources.REPLY_DECISIONS, "seoapp/situations/reply_decision.html"),
+        "first_date_texting_checklist": (growth_resources.DATE_CHECKLIST, "seoapp/situations/date_checklist.html"),
+    }[route_name]
+    path = reverse(route_name)
+    metadata = editorial_metadata({"date_modified": growth_resources.REVIEWED_ON})
+    title, description = resource["title"], resource["description"]
+    return render(request, template, {
+        "resource": resource,
+        "canonical_url": public_url(path),
+        "og_title": f"{title} | TryAgainText",
+        "og_description": description,
+        "editorial_metadata": metadata,
+        "article_json": article_json(title, description, path, metadata),
+        "breadcrumb_json": breadcrumb_json([
+            ("Home", "/"), ("Texting Guides", reverse("situation_index")), (title, path),
+        ]),
+    })
+
+
 @require_http_methods(["GET"])
 @vary_on_headers("User-Agent", "Sec-CH-UA-Platform")
 def situation_landing(request, slug):
@@ -301,6 +323,13 @@ def pickup_line_detail(request, category_slug, topic_slug):
     except PickupTopic.DoesNotExist:
         raise Http404("Pickup line page not found.")
     pickup_topic = topic_obj.to_dict()
+    key = (category_slug, topic_slug)
+    tool_link_label = {
+        ("dating-apps", "instagram-dm-opener"): "Draft my Instagram opener",
+        ("professions", "lawyer"): "Make a line fit their profile",
+        ("hobbies", "pilates"): "Make a line fit their profile",
+    }.get(key, "")
+    related_guides = next_step_guides(category_slug, topic_slug)
 
     canonical_url = public_url(
         reverse(
@@ -317,7 +346,10 @@ def pickup_line_detail(request, category_slug, topic_slug):
             "pickup_topic": pickup_topic,
             "product_demo": DEMOS.get(topic_slug),
             "featured_topics": related_pickup_topics(topic_obj),
-            "next_step_guides": next_step_guides(category_slug, topic_slug),
+            "next_step_guides": related_guides,
+            "tool_link_label": tool_link_label,
+            "show_instagram_choices": key == ("dating-apps", "instagram-dm-opener"),
+            "show_hinge_builder": key == ("dating-apps", "hinge-prompt-answers"),
             "breadcrumb_json": breadcrumb_json([
                 ("Home", "/"), ("Pickup Lines", reverse("pickup_lines_index")),
                 (topic_obj.category.name, reverse("pickup_category_detail", args=[category_slug])),
@@ -350,7 +382,7 @@ def pickup_line_detail(request, category_slug, topic_slug):
             ),
         }
     )
-    context.update(editorial_context(pickup_topic, next_step_guides(category_slug, topic_slug),
+    context.update(editorial_context(pickup_topic, related_guides,
                                     request.path, pickup_topic["h1"], pickup_topic["meta_description"]))
     return render(request, "seoapp/pickup_lines/detail.html", context)
 

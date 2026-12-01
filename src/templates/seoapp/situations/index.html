@@ -61,9 +61,19 @@
             </div>
         </section>
 
+        <nav class="guide-discovery" aria-label="Choose what you want to text">
+            <h2 class="matte-headline">Start with what you want to say</h2>
+            <div class="guide-link-grid">
+                <a href="{% url 'reply_decision_guide' %}"><strong>What to text back</strong><span>Decide whether to reply, clarify, or wait.</span></a>
+                <a href="{% url 'situation_landing' 'best-dating-app-openers' %}"><strong>Write a first message</strong><span>Use a real detail from a profile or chat.</span></a>
+                <a href="{% url 'first_date_texting_checklist' %}"><strong>Make or confirm plans</strong><span>Use the checklist to confirm, cancel, or reschedule.</span></a>
+            </div>
+        </nav>
+
         <nav aria-label="Guide topics" class="flex flex-wrap gap-4 mb-8">
             {% for group in situation_groups %}<a class="guide-cta" href="#{{ group.key }}">{{ group.title }}</a>{% endfor %}
             <a class="guide-cta" href="{% url 'dating_text_rewrites' %}">10 Dating Texts Rewritten</a>
+            <a class="guide-cta" href="{% url 'about' %}#editorial">How we prepare examples</a>
         </nav>
         {% for group in situation_groups %}
         <section id="{{ group.key }}" class="mb-8">

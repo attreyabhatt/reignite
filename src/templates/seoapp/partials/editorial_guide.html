@@ -4,9 +4,9 @@
         <p>{{ guide.answer }}</p>
         {% if not guide.hide_tool %}
             {% if tool_link_label %}
-            <p><a href="#web-tool" class="guide-tool-link guide-tool-link--scenario" data-tool-situation="{{ tool_situation }}">{{ tool_link_label }} <span aria-hidden="true">&darr;</span></a></p>
+            <p><a href="#web-tool" class="guide-tool-link guide-tool-link--scenario" data-reply-entry="guide_intro" data-tool-situation="{{ tool_situation }}">{{ tool_link_label }} <span aria-hidden="true">&darr;</span></a></p>
             {% else %}
-            <p><a href="#web-tool" class="guide-tool-link">Get reply ideas for your own conversation &darr;</a></p>
+            <p><a href="#web-tool" class="guide-tool-link" data-reply-entry="guide_intro" data-tool-situation="{{ tool_situation|default:tool_config.selected_situation }}">Get reply ideas for your own conversation &darr;</a></p>
             {% endif %}
         {% endif %}
     </div>

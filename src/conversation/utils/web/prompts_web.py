@@ -4,6 +4,11 @@ Mirrors the mobile prompt surface under a web namespace.
 """
 
 REPLY_GOALS = {
+    "reply_to_compliment": (
+        "Reply to the compliment the match sent. Reflect the sender's preference for a friendly, flirty "
+        "or firm response when supplied. Keep appreciation simple if their interest is unclear. "
+        "If they are uncomfortable, prioritize a clear boundary."
+    ),
     "confirm_date": (
         "Write a short check-in to confirm an existing date. Use only the timing and location "
         "given in the conversation. If any essential detail is missing or unsettled, ask to "

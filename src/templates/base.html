@@ -335,6 +335,13 @@
     {% include "partials/android_app_bar.html" %}
     {% endif %}
 
+    {% if web_analytics_enabled %}
+    {% include "conversation/partials/reply_entry_tracking.html" %}
+    {% if analytics_path == '/' or analytics_path|slice:':12' == '/situations/' or analytics_path|slice:':14' == '/pickup-lines/' %}
+    {% include "partials/web_vitals_tracking.html" %}
+    {% endif %}
+    {% endif %}
+
 
     {% block extra_scripts %}
     {% endblock %}

@@ -480,7 +480,7 @@
                         Get three replies tailored to your conversation. Paste your chat or upload a screenshot to start.
                     </p>
                     <div class="home-hero-actions">
-                        <a href="#try" class="matte-btn-primary home-hero-btn no-underline">Get my next reply</a>
+                        <a href="#try" class="matte-btn-primary home-hero-btn no-underline" data-reply-entry="home_hero" data-reply-scenario="stuck_after_reply">Get my next reply</a>
                     </div>
                     <p class="android-app-hero-note">{{ web_guest_reply_limit }} free generation{{ web_guest_reply_limit|pluralize }} to try. No account needed.</p>
                     {% include "conversation/partials/home_reply_example.html" %}
@@ -488,7 +488,10 @@
                 <div class="home-phone-column">
                     <div class="home-phone-glow"></div>
                     <div class="home-phone-stage">
-                        <img src="{% static 'images/flirtfix-hero-phone.webp' %}" width="1290" height="2796" fetchpriority="high" decoding="async" alt="FlirtFix mobile app screenshot with three reply options and explanations" class="home-phone-image">
+                        <img src="{% static 'images/flirtfix-hero-phone.webp' %}"
+                            srcset="{% static 'images/flirtfix-hero-phone-448.webp' %} 448w, {% static 'images/flirtfix-hero-phone-672.webp' %} 672w, {% static 'images/flirtfix-hero-phone.webp' %} 1290w"
+                            sizes="(min-width: 1186px) 300px, (min-width: 845px) calc(27vw - 20px), 208px"
+                            width="1290" height="2796" fetchpriority="high" decoding="async" alt="FlirtFix mobile app screenshot with three reply options and explanations" class="home-phone-image">
                         <div class="home-phone-badge">
                             <p class="home-phone-badge-title">AI Suggestion</p>
                             <p class="home-phone-badge-copy">3 Replies Ready</p>

@@ -9,6 +9,7 @@ from seoapp.seed_data.search_expansion import PICKUP_EXPANSION, _topic
 
 
 NOVEMBER_REVIEWED_ON = "2026-11-30"
+DECEMBER_REVIEWED_ON = "2026-12-01"
 
 
 def refresh(fields, answer, extra_sections, *, modified_on=PREPARED_ON, **overrides):
@@ -107,15 +108,44 @@ SITUATION_REFRESH = {
         related_slugs=["how-to-reschedule-a-date-over-text", "how-to-confirm-a-date-over-text", "how-to-end-a-text-conversation", "how-to-respond-to-im-busy-text"]),
     "how-to-respond-to-a-compliment-over-text": refresh(
         {"guide_content": NEW_SITUATION_PAGES["how-to-respond-to-a-compliment-over-text"]["guide_content"]},
-        "Start with thank you, then choose the warmth you actually feel. 'Thank you, that made me smile' accepts a compliment without requiring you to flirt. If the attention is unwanted, you can set a boundary instead.",
-        [section("Friendly, flirty, or a boundary", "Choose according to your own interest. You do not have to return a compliment or turn praise into a romantic conversation.", [
+        "If someone compliments you over text, start with a thank-you that matches how you feel. Try 'Thank you, that made me smile.' If you want to flirt back, add a warm detail. If the comment makes you uncomfortable, state your boundary clearly.",
+        [section("Choose a friendly, flirty or firm reply", "The same compliment can feel different depending on who sent it and how you feel about them. Start with the level of warmth you actually want to show.", [
             ("Friendly appreciation", "Thank you! That's kind of you to say.", "An uncomplicated response lets you accept the compliment."),
             ("Mutual flirtation", "Thank you. I was hoping I'd get to see you again.", "Use this only when you want to see them and flirtation is welcome."),
             ("Praise for something you made", "Thanks! I spent a lot of time on it, so that means something.", "Accept the effort rather than automatically dismissing the praise."),
             ("Unwelcome appearance comments", "I'd prefer that you didn't comment on my appearance.", "You can set a boundary without softening it with flirtation."),
-        ])], title="How to Respond to a Compliment Over Text: Reply Examples | TryAgainText",
-        h1="How to Respond to a Compliment Over Text: Reply Examples",
-        meta_description="Accept a compliment with friendly or flirty text replies, or set a boundary when attention is unwanted. See examples that fit how you actually feel."),
+        ]), section("You sent the compliment and they said thanks", "A short acknowledgment is enough. If the compliment was about something specific, you can ask about the thing you noticed when they seem interested in continuing.", [
+            ("They say thanks for noticing", "Of course. You explained that really clearly.", "A specific acknowledgment gives them room to reply or leave the exchange there."),
+        ], related_slug="what-to-say-after-thank-you-for-a-compliment")],
+        modified_on=DECEMBER_REVIEWED_ON,
+        title="How to Respond to a Compliment Over Text: Friendly & Flirty Replies | TryAgainText",
+        h1="How to Respond to a Compliment Over Text",
+        meta_description="See what to say when someone compliments you over text. Compare friendly, flirty and firm replies, plus what to say if you gave the compliment.",
+        situation="reply_to_compliment", tool_link_label="Help me reply to a compliment"),
+    "how-to-respond-to-dry-texts": refresh(
+        {"guide_content": {"sections": []}},
+        "When someone sends a dry text, reply to the meaning or share one real detail that gives them an opening. A short answer like 'lol' or 'okay' can also close an exchange naturally. If the replies stay one-sided, leave room for them to pick it back up.",
+        [
+            section("How to reply to ‘lol’ or ‘haha’", "A laugh can acknowledge the joke and leave the topic finished. When you have a related detail, offer it in one message.", [
+                ("They laughed at your cooking story", "You: I dropped half the pancakes.\nThem: Lol\nYou: The surviving two were actually pretty good. Next time I'm making waffles.", "The update gives them a new detail without asking them to explain a laugh."),
+                ("The joke landed and the topic is done", "You: My dog has claimed the laundry basket as a throne.\nThem: Haha", "The exchange can end comfortably there."),
+            ], related_slug="how-to-reply-to-haha-or-lol"),
+            section("How to reply to ‘okay’ or another one-word text", "Read the short reply in context. Acknowledging a plan takes fewer words than opening a fresh subject.", [
+                ("‘Okay’ confirms a plan", "You: I'll meet you outside the cafe at two.\nThem: Okay\nYou: See you then!", "Close clearly once both of you know the plan."),
+                ("‘Fine’ follows a question about their week", "You: How was your week?\nThem: Fine.\nYou: Mine finally slowed down. I tried the dumpling place we talked about and it was worth the walk.", "Share a genuine detail and let them decide whether to pick it up."),
+            ]),
+            section("When they say they’re busy", "Acknowledge what they told you and leave the timing open unless they suggest another time.", [
+                ("They're in the middle of work", "Them: Can't talk, work's hectic.\nYou: All good. Hope the rest of it goes smoothly.", "The reply asks for nothing while they are busy."),
+                ("They offer a later time", "Them: Busy now but free after dinner.\nYou: That works. I'll be around after eight.", "Confirm only when you are actually free."),
+            ], related_slug="how-to-respond-to-im-busy-text"),
+            section("When the conversation stays one-sided", "If you have already offered a thought or question and keep getting one word back, give the conversation space. You can close warmly and see whether they reach out another time.", [
+                ("You want to stop asking questions", "Them: Cool.\nYou: I'm going to get back to what I was doing. Hope your evening goes well.", "A friendly close takes the pressure off both of you."),
+            ], related_slug="how-to-end-a-text-conversation"),
+        ], modified_on=DECEMBER_REVIEWED_ON,
+        title="How to Respond to a Dry Text: Examples for One-Word Replies | TryAgainText",
+        h1="How to Respond to a Dry Text",
+        meta_description="See what to say to ‘lol’, ‘okay’, a busy text or repeated one-word replies. Find examples for continuing the conversation or leaving it there.",
+        tool_link_label="Help me reply to a dry text"),
     "what-to-text-after-first-date": {
         "title": "What to Text After a First Date: Honest Follow-Up Examples | TryAgainText",
         "h1": "What to Text After a First Date: Honest Follow-Up Examples",

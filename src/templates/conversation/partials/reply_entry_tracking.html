@@ -1,0 +1,14 @@
+<script>
+    document.addEventListener('click', function (event) {
+        const entry = event.target.closest?.('[data-reply-entry]');
+        if (!entry || typeof window.gtag !== 'function') return;
+        const placement = entry.dataset.replyEntry;
+        const scenario = entry.dataset.replyScenario || entry.dataset.toolSituation || '';
+        if (!/^[a-z_]{1,40}$/.test(placement) || !/^[a-z_]{0,40}$/.test(scenario)) return;
+        window.gtag('event', 'reply_tool_opened', {
+            landing_path: '{{ analytics_acquisition.landing_path|default:analytics_path|escapejs }}',
+            cta_placement: placement,
+            scenario: scenario
+        });
+    });
+</script>

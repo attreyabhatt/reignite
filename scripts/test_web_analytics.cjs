@@ -5,6 +5,8 @@ const fs = require('node:fs');
 const code = fs.readFileSync('src/static/js/web_analytics.js', 'utf8');
 const exampleCode = fs.readFileSync('src/templates/conversation/partials/home_reply_example.html', 'utf8')
   .match(/<script>([\s\S]*?)<\/script>/)[1];
+const entryCode = fs.readFileSync('src/templates/conversation/partials/reply_entry_tracking.html', 'utf8')
+  .match(/<script>([\s\S]*?)<\/script>/)[1].replace(/\{\{.*?\}\}/, '/situations/first-date-texting-checklist/');
 
 function runtime(storage = {}, queue = [], example = null) {
   const calls = [], listeners = {};
@@ -65,4 +67,18 @@ test('opening the fictional example tracks once per tab session as its own event
   const second = runtime(storage, [], example);
   toggle.toggle();
   assert.equal(second.calls.length, 0);
+});
+
+test('reply entry analytics only reads the landing path, placement, and scenario', () => {
+  const app = runtime();
+  vm.runInNewContext(entryCode, app.context);
+  const entry = {target: {closest: () => ({dataset: {
+    replyEntry: 'guide_intro', toolSituation: 'confirm_date', chatText: 'Never share this.'
+  }})}};
+  app.listeners.click(entry);
+  assert.equal(app.calls[0][1], 'reply_tool_opened');
+  assert.equal(app.calls[0][2].landing_path, '/situations/first-date-texting-checklist/');
+  assert.deepEqual(Object.keys(app.calls[0][2]).sort(), ['cta_placement', 'landing_path', 'scenario']);
+  app.listeners.click({target: {closest: () => ({dataset: {replyEntry: 'private@example.com'}})}});
+  assert.equal(app.calls.length, 1);
 });

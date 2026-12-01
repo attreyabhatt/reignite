@@ -25,13 +25,16 @@
         {% endif %}
     </div>
     {% endfor %}
+    {% if result_credits_left > 0 %}
+    <p class="web-continuation-note mt-3">When they reply, <a href="#last-reply" data-reply-entry="reply_results">add their message to this conversation</a> for help with what to say next.</p>
+    {% endif %}
 {% else %}
     {% include "conversation/partials/response_empty.html" %}
 {% endif %}
 {% if continuation_kind %}
 <section class="web-continuation" data-continuation-offer="{{ continuation_kind }}" aria-label="Continue your conversation">
     {% if continuation_kind == 'signup' %}
-        <h3>{% if result_credits_left == 0 %}Continue this conversation{% else %}Keep this conversation for their next reply{% endif %}</h3>
+        <h3>{% if result_credits_left == 0 %}Continue this conversation{% else %}Save this conversation for their next reply{% endif %}</h3>
         <p>{% if suggestions %}Your chat and these suggestions will be ready in your account.{% else %}Create a web account to keep your conversations in one place.{% endif %}</p>
         <a class="matte-btn-primary web-continuation-button" data-continuation-click href="{{ continuation_signup_url }}">{% if continuation_bonus %}Get {{ continuation_bonus }} more free generation{{ continuation_bonus|pluralize }}{% else %}Create your free account{% endif %}</a>
         <p class="web-continuation-note">{% if continuation_bonus %}{{ continuation_bonus }} generation{{ continuation_bonus|pluralize }} included with signup. {% endif %}No card required. <a href="{{ continuation_login_url }}" data-continuation-click>Already have an account? Sign in</a></p>

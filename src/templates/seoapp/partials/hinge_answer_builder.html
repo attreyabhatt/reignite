@@ -1,0 +1,82 @@
+<section id="hinge-answer-builder" class="matte-card guide-section p-4 sm:p-6 mb-7" aria-labelledby="hinge-builder-title">
+    <h2 id="hinge-builder-title" class="matte-headline">Build a Hinge prompt answer</h2>
+    <p>Choose a prompt and add two true details. The draft stays in this browser and you can edit it before copying.</p>
+    <form id="hinge-builder" class="space-y-3" autocomplete="off">
+        <div>
+            <label class="block mb-1" for="hinge-prompt">Prompt</label>
+            <select class="matte-select w-full" id="hinge-prompt">
+                <option value="competitive">I'm oddly competitive about</option>
+                <option value="together">Together, we could</option>
+                <option value="sunday">Typical Sunday</option>
+            </select>
+        </div>
+        <div>
+            <label class="block mb-1" for="hinge-detail">Your answer in a few words</label>
+            <input class="matte-textarea w-full p-2" id="hinge-detail" required maxlength="90" placeholder="Finding the best hash browns in town" aria-describedby="hinge-detail-examples">
+        </div>
+        <div>
+            <label class="block mb-1" for="hinge-specific">A specific detail that makes it yours</label>
+            <input class="matte-textarea w-full p-2" id="hinge-specific" required maxlength="110" placeholder="My friends and I keep a breakfast scorecard">
+            <p class="guide-example-note mt-1" id="hinge-detail-examples">Add a real place, habit, rule, or story someone could ask you about.</p>
+        </div>
+        <button class="matte-btn-primary py-2 px-4" id="hinge-build-answer" type="button">Build my answer</button>
+        <div id="hinge-draft" hidden>
+            <label class="block mb-1" for="hinge-answer">Your editable answer</label>
+            <textarea class="matte-textarea w-full" id="hinge-answer" rows="3"></textarea>
+        </div>
+        <p id="hinge-builder-status" class="matte-copy" aria-live="polite"></p>
+    </form>
+    <div class="guide-examples">
+        <div class="guide-example">
+            <h3>Before</h3>
+            <blockquote>I'm oddly competitive about winning.</blockquote>
+        </div>
+        <div class="guide-example">
+            <h3>After</h3>
+            <blockquote>Finding the best hash browns in town. My friends and I keep a breakfast scorecard.</blockquote>
+            <p>A real habit gives someone a question they can ask.</p>
+        </div>
+    </div>
+</section>
+<script>
+    (function () {
+        const form = document.getElementById('hinge-builder');
+        const prompt = document.getElementById('hinge-prompt');
+        const detail = document.getElementById('hinge-detail');
+        const specific = document.getElementById('hinge-specific');
+        const draft = document.getElementById('hinge-draft');
+        const answer = document.getElementById('hinge-answer');
+        const status = document.getElementById('hinge-builder-status');
+        const examples = {
+            competitive: ['Finding the best hash browns in town', 'My friends and I keep a breakfast scorecard'],
+            together: ['Find the best noodles in town', 'Winner picks the next stop'],
+            sunday: ['A long walk followed by a library visit', 'I pick one book by its cover']
+        };
+
+        function buildAnswer(event) {
+            event.preventDefault();
+            if (!form.reportValidity()) return;
+            const first = detail.value.trim();
+            const second = specific.value.trim();
+            if (!first || !second) {
+                status.textContent = 'Add a real answer and a specific detail to continue.';
+                (first ? specific : detail).focus();
+                return;
+            }
+            const sentence = value => /[.!?]$/.test(value) ? value : value + '.';
+            answer.value = sentence(first) + ' ' + sentence(second);
+            draft.hidden = false;
+            status.textContent = 'Draft ready to edit.';
+            answer.focus();
+            if (typeof window.gtag === 'function') window.gtag('event', 'hinge_builder_used', {prompt_type: prompt.value});
+        }
+
+        prompt.addEventListener('change', function () {
+            const placeholders = examples[prompt.value];
+            detail.placeholder = placeholders[0];
+            specific.placeholder = placeholders[1];
+        });
+        form.addEventListener('submit', buildAnswer);
+        document.getElementById('hinge-build-answer').addEventListener('click', buildAnswer);
+    })();
+</script>

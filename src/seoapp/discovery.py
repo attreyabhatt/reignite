@@ -48,6 +48,15 @@ PICKUP_GUIDE_SLUGS = {
     ("dating-apps", "tinder-opener"): (
         "dating-app-openers-with-no-bio", "how-to-respond-to-hey", "what-to-say-next-over-text",
     ),
+    ("dating-apps", "hinge-prompt-answers"): (
+        "best-dating-app-openers", "how-to-answer-what-are-you-looking-for", "what-to-say-next-over-text",
+    ),
+    ("professions", "lawyer"): (
+        "how-to-reply-to-a-pickup-line", "what-to-say-next-over-text", "how-to-ask-her-out-over-text",
+    ),
+    ("hobbies", "pilates"): (
+        "how-to-respond-to-a-compliment-over-text", "what-to-say-next-over-text", "how-to-keep-a-conversation-going",
+    ),
     **{key: ("how-to-reply-to-a-pickup-line", "what-to-say-next-over-text", "how-to-ask-her-out-over-text")
        for key in [*NEW_PICKUP_TOPICS, ("professions", "barista"),
                    ("professions", "flight-attendant"), ("fandoms", "lord-of-the-rings")]},
@@ -58,4 +67,4 @@ def next_step_guides(category_slug=None, topic_slug=None):
     slugs = PICKUP_GUIDE_SLUGS.get((category_slug, topic_slug), (
         "what-to-say-next-over-text", "how-to-respond-to-dry-texts", "how-to-ask-her-out-over-text",
     ))
-    return [get_situation_page(slug) for slug in slugs]
+    return [page for slug in slugs if (page := get_situation_page(slug))]

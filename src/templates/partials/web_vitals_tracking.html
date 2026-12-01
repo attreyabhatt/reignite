@@ -1,0 +1,26 @@
+{% load static %}
+<script defer src="{% static 'js/web-vitals-6.2.3.iife.js' %}"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        if (!window.webVitals || typeof window.gtag !== 'function') return;
+        const path = '{{ analytics_path|escapejs }}';
+        let pageType = 'home';
+        if (path.startsWith('/situations/')) pageType = 'texting_guide';
+        else if (path.startsWith('/pickup-lines/')) pageType = 'pickup_guide';
+        else if (path !== '/') return;
+
+        function report(metric) {
+            if (!Number.isFinite(metric.value)) return;
+            window.gtag('event', 'web_vital', {
+                page_type: pageType,
+                vital_name: metric.name,
+                vital_value: Math.round(metric.value * 1000) / 1000,
+                vital_rating: metric.rating
+            });
+        }
+
+        window.webVitals.onLCP(report);
+        window.webVitals.onINP(report);
+        window.webVitals.onCLS(report);
+    }, {once: true});
+</script>

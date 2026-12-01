@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ og_title }}{% endblock head_title %}
+{% block meta_description %}{{ og_description }}{% endblock meta_description %}
+
+{% block extra_head %}
+<script type="application/ld+json">{{ article_json|safe }}</script>
+<script type="application/ld+json">{{ breadcrumb_json|safe }}</script>
+{% endblock extra_head %}
+
+{% block content %}
+<div class="matte-shell py-12 sm:py-14">
+    <article class="editorial-guide mx-auto max-w-5xl px-4 sm:px-6">
+        <header class="mb-8">
+            <h1 class="matte-headline text-3xl sm:text-4xl font-bold mb-3">{{ resource.title }}</h1>
+            <p class="matte-copy mb-4">{{ resource.description }}</p>
+            <p class="guide-example-note">By <a href="{% url 'about' %}">{{ editorial_metadata.author.name }}</a> &middot;
+                Updated <time datetime="{{ editorial_metadata.date_modified }}">{{ editorial_metadata.date_modified }}</time></p>
+        </header>
+        {% block resource_body %}{% endblock resource_body %}
+        <nav class="guide-contents mt-8" aria-label="More texting help">
+            <a href="{% url 'dating_text_rewrites' %}">10 Dating Texts Rewritten</a>
+            <a href="{% url 'situation_index' %}">Browse all texting guides</a>
+        </nav>
+    </article>
+</div>
+{% endblock content %}
