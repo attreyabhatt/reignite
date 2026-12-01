@@ -256,3 +256,35 @@ Proposed publishing schedule: September 21?October 16, 2026. Shift dates to matc
 | instagram | [Open guide](https://www.tryagaintext.com/situations/what-to-say-next-over-text/?utm_source=instagram&utm_medium=organic_social&utm_campaign=flirtfix_reach_2026_09&utm_content=video12) | [Get Android app](https://www.tryagaintext.com/flirtfix?utm_source=instagram&utm_medium=organic_social&utm_campaign=flirtfix_reach_2026_09&utm_content=video12&utm_term=%2Fsituations%2Fwhat-to-say-next-over-text%2F) |
 | youtube | [Open guide](https://www.tryagaintext.com/situations/what-to-say-next-over-text/?utm_source=youtube&utm_medium=organic_social&utm_campaign=flirtfix_reach_2026_09&utm_content=video12) | [Get Android app](https://www.tryagaintext.com/flirtfix?utm_source=youtube&utm_medium=organic_social&utm_campaign=flirtfix_reach_2026_09&utm_content=video12&utm_term=%2Fsituations%2Fwhat-to-say-next-over-text%2F) |
 | tiktok | [Open guide](https://www.tryagaintext.com/situations/what-to-say-next-over-text/?utm_source=tiktok&utm_medium=organic_social&utm_campaign=flirtfix_reach_2026_09&utm_content=video12) | [Get Android app](https://www.tryagaintext.com/flirtfix?utm_source=tiktok&utm_medium=organic_social&utm_campaign=flirtfix_reach_2026_09&utm_content=video12&utm_term=%2Fsituations%2Fwhat-to-say-next-over-text%2F) |
+
+## FlirtFix Instagram web traffic pilot
+
+Use the three original vertical demos from `.seo-audit/organic-rollout/vertical-demos/` on [@flirtfix.dating](https://www.instagram.com/flirtfix.dating/). The December 1, 2026 account snapshot shows 42 views from 39 viewers, two profile visits and one external link tap over 30 days. All 42 views came from non-followers watching Reels.
+
+The existing profile link opens Google Play. Add [Texting guides & reply tool](https://www.tryagaintext.com/situations/?utm_source=instagram&utm_medium=organic_social) as a second link in the Instagram mobile app. For each Reel, share the clip to a Story with a link sticker pointing to its tagged guide. [Meta’s Instagram Stories guide](https://business-auth.facebook.com/business/learn/lessons/instagram-stories)
+
+Space the three Reels across 7–10 days. Start with date confirmation, then test a story reply and the general reply guide. Track non-follower views, saves, shares and external link taps in Instagram. Compare those with Instagram-tagged web sessions and sessions with a successful reply in GA4. Use the destination page to compare the Story links.
+
+### How to confirm a first date over text
+
+**Clip** `confirm-a-date-vertical.mp4`
+
+**Caption** Plans already set? One simple check is enough. Try “Still good for 7 at Juniper tomorrow?” Use the time and place you actually agreed on. This demo uses a fictional chat. More date-confirmation examples at TryAgainText.com. #DatingTips #TextingTips
+
+**Story sticker** [Read the date confirmation guide](https://www.tryagaintext.com/situations/how-to-confirm-a-date-over-text/?utm_source=instagram&utm_medium=organic_social)
+
+### How to reply to an Instagram Story
+
+**Clip** `reply-to-a-story-vertical.mp4`
+
+**Caption** A story reply is easier when you pick one detail they actually shared. If they posted a bookshop, try “That shop looks great. Did you find anything worth reading?” This demo uses a fictional chat. More story-reply examples at TryAgainText.com. #InstagramTips #TextingTips
+
+**Story sticker** [Read the Instagram story-reply guide](https://www.tryagaintext.com/situations/how-to-reply-to-instagram-story/?utm_source=instagram&utm_medium=organic_social)
+
+### What to text back when the conversation stalls
+
+**Clip** `choose-a-reply-vertical.mp4`
+
+**Caption** When you’re stuck on a reply, pick up one detail from their last message, add something true about yourself, and give them an easy opening. Here’s how to compare and edit a few options in a fictional chat. More examples at TryAgainText.com. #TextingTips #DatingAdvice
+
+**Story sticker** [Read the what-to-say-next guide](https://www.tryagaintext.com/situations/what-to-say-next-over-text/?utm_source=instagram&utm_medium=organic_social)

@@ -1,6 +1,60 @@
 # Organic growth outreach drafts
 
-Prepared October 27, 2026. No messages have been sent. Verify each destination again before use and link only to content that is public by the send date. All twelve new guides are included in the same website release. The first five pitches use existing refreshed guides.
+Prepared October 27, 2026. The original pitches below are drafts for the October guides. The November sends are recorded in the next section.
+
+## 10 Dating Texts Rewritten outreach
+
+Sent November 30, 2026, after verifying the resource was live. Gmail confirmed sending the Dates & Mates email. The James Preece and Nick Notas contact forms confirmed successful submissions. Each pitch links to a different example on the resource.
+
+### Dates & Mates
+
+Subject — A before-and-after dating text example for Dates & Mates
+
+Hi Damona,
+
+We put together a free TryAgainText resource that shows ten dating messages before and after a rewrite. One example starts with a one-word reply and shows how to offer a real detail without guessing why the other person was brief.
+
+If it fits a Dates & Mates segment about texting, here’s that example and the reasoning behind it. [Responding to a one-word reply](https://www.tryagaintext.com/situations/dating-text-rewrites/#respond-to-a-short-reply)
+
+The chats are fictional so readers can focus on the choices in the wording.
+
+Thanks,
+
+The TryAgainText team
+
+[Media contact](https://damonahoffman.com/contact/)
+
+### James Preece
+
+Subject — Two first-date planning texts, before and after
+
+Hi James,
+
+For readers working out what to text before a first date, we made a short set of annotated examples. One rewrites an irritated confirmation into a simple check of the time and place. The next steps cover what to send if someone cancels or plans remain open.
+
+If you’re covering first-date logistics in your blog or newsletter, this example may fit. [Confirming an agreed date](https://www.tryagaintext.com/situations/dating-text-rewrites/#confirm-an-agreed-date)
+
+Thanks,
+
+The TryAgainText team
+
+[Press contact form](https://www.jamespreece.com/contact/)
+
+### Nick Notas
+
+Subject — A worked example of turning “what’s up?” into a specific opener
+
+Hi Nick,
+
+We made a free TryAgainText reference with ten fictional texts and short explanations of each edit. The opening example turns “Hey, what’s up?” into a question about a detail in the match’s profile, with a small detail about the sender too.
+
+If you’re writing about dating-app openers, here’s the example. [Opening with a profile detail](https://www.tryagaintext.com/situations/dating-text-rewrites/#open-with-a-profile-detail)
+
+Thanks,
+
+The TryAgainText team
+
+[General contact](https://www.nicknotas.com/contact/)
 
 ## Researched prospects
 
@@ -96,3 +150,19 @@ Use `seo-outreach-tracker.csv`. Prepare five individually reviewed notes each we
 Each tracker row must have a public source/contact route, one specific reason the resource fits, the final public guide URL, date, status, and any resulting referring domain. Use one initial message per recipient; send a follow-up only when they respond or invite one. Record declines. Never purchase links, offer exchanges, claim that a fictional conversation is a real outcome, or use private conversation data in pitches.
 
 Review referring domains, attributable visits and successful web generations. A reply, mention or backlink is not evidence of a lift in rankings by itself.
+
+## First-Date Texting Checklist pitch draft
+
+The Everygirl’s [article on taking the pressure off first dates](https://theeverygirl.com/3-p-dating-theory/) opens with the moment a dating-app chat turns into plans. The checklist covers the practical texts that follow. [Public contact page](https://theeverygirl.com/contact/)
+
+**Subject** — What to text before a first date
+
+Hi The Everygirl team,
+
+Your piece on the 3P theory starts at a familiar moment when a dating-app chat turns into actual plans. We built a free First-Date Texting Checklist for the messages that come next. It includes a text for when you’ve agreed on a day but have no time or place yet, a same-day confirmation, and a reply that leaves room to reschedule after a cancellation.
+
+The examples use fictional chats and explain when each message fits. If you’re working on a piece about taking the pressure off first dates, you’re welcome to use the checklist as a reference. [First-Date Texting Checklist](https://www.tryagaintext.com/situations/first-date-texting-checklist/)
+
+Thanks,
+
+Attreya from TryAgainText
