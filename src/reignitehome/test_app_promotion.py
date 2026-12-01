@@ -71,20 +71,29 @@ class AndroidAppPromotionTests(TestCase):
                     self.assertNotIn("do-not-track", href)
 
     def test_app_attribution_survives_redirect_into_play_install_referrer(self):
-        response = self.client.get(reverse("pickup_line_detail", args=["books", self.topic.slug]))
-        href = AppLinkParser(response.content.decode()).links["inline_card"]
-        response = self.client.get(href, HTTP_USER_AGENT="Mozilla/5.0 (Linux; Android 14)")
-        self.assertEqual(response.status_code, 302)
-        destination = urlparse(response["Location"])
-        self.assertEqual(destination.netloc, "play.google.com")
-        query = parse_qs(destination.query)
-        self.assertEqual(query["id"], ["com.tryagaintext.flirtfix"])
-        referrer = parse_qs(query["referrer"][0])
-        self.assertEqual(referrer["utm_campaign"], ["flirtfix_web_pickup_lines"])
-        self.assertEqual(referrer["utm_content"], ["inline_card"])
-        self.assertEqual(referrer["utm_term"], ["/pickup-lines/books/book-lovers/"])
-        click = MarketingClickEvent.objects.get()
-        self.assertEqual(referrer["ffclid"], [str(click.click_id)])
+        pages = (
+            (reverse("home"), "hero", "home_cta", "flirtfix_web_home"),
+            (reverse("pickup_line_detail", args=["books", self.topic.slug]),
+             "inline_card", "web_cta", "flirtfix_web_pickup_lines"),
+        )
+        headers = {"HTTP_USER_AGENT": "Mozilla/5.0 (Linux; Android 14)"}
+        for path, placement, medium, campaign in pages:
+            with self.subTest(path=path, placement=placement):
+                page = self.client.get(path, **headers)
+                href = AppLinkParser(page.content.decode()).links[placement]
+                redirect = self.client.get(href, **headers)
+                self.assertEqual(redirect.status_code, 302)
+                destination = urlparse(redirect["Location"])
+                self.assertEqual(destination.netloc, "play.google.com")
+                query = parse_qs(destination.query)
+                self.assertEqual(query["id"], ["com.tryagaintext.flirtfix"])
+                referrer = parse_qs(query["referrer"][0])
+                click = MarketingClickEvent.objects.get(utm_content=placement)
+                self.assertEqual(referrer, {
+                    "utm_source": ["website"], "utm_medium": [medium],
+                    "utm_campaign": [campaign], "utm_content": [placement],
+                    "utm_term": [path], "ffclid": [str(click.click_id)],
+                })
 
     def test_signed_in_web_app_offers_the_android_bar(self):
         user = get_user_model().objects.create_user(username="app-promo-test")

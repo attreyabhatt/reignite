@@ -92,6 +92,16 @@
         letter-spacing: .01em;
     }
 
+    .home-hero-actions .android-app-button {
+        background: transparent;
+        border-color: var(--matte-border);
+        color: var(--matte-text);
+    }
+
+    .home-hero-actions .android-app-button:hover {
+        border-color: var(--matte-pink);
+    }
+
     .home-reply-example {
         max-width: 36rem;
         margin-top: .75rem;
@@ -482,6 +492,9 @@
                     </p>
                     <div class="home-hero-actions">
                         <a href="#try" class="matte-btn-primary home-hero-btn no-underline" data-reply-entry="home_hero" data-reply-scenario="stuck_after_reply">Get my next reply</a>
+                        {% if is_android_visitor %}
+                            {% include "partials/android_app_link.html" with placement="hero" extra_class="home-hero-btn" label="Get FlirtFix for Android" %}
+                        {% endif %}
                     </div>
                     <p class="android-app-hero-note">{{ web_guest_reply_limit }} free generation{{ web_guest_reply_limit|pluralize }} to try. No account needed.</p>
                     {% include "conversation/partials/home_reply_example.html" %}

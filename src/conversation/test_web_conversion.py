@@ -236,13 +236,19 @@ class PlatformLandingTests(TestCase):
             PickupTopic.objects.create(category=category, slug=slug, keyword=slug, h1=slug,
                                       witty_lines=["Existing guide example"])
 
-    def test_android_gets_web_tool_before_secondary_app_promotion(self):
+    def test_android_home_has_a_secondary_app_action_and_guides_keep_web_first(self):
         paths = ["/", "/pickup-lines/professions/lawyer/", "/pickup-lines/dating-apps/instagram-dm-opener/",
                  "/situations/what-to-say-next-over-text/"]
         for path in paths:
             with self.subTest(path=path):
                 response = self.client.get(path, HTTP_USER_AGENT="Mozilla/5.0 (Linux; Android 14)")
-                self.assertNotContains(response, 'data-app-promo-placement="hero"')
+                if path == "/":
+                    hero_position = response.content.index(b'data-app-promo-placement="hero"')
+                    self.assertContains(response, ">Get FlirtFix for Android</span>")
+                    self.assertLess(response.content.index(b'href="#try"'), hero_position)
+                    self.assertLess(hero_position, response.content.index(b'id="chatForm"'))
+                else:
+                    self.assertNotContains(response, 'data-app-promo-placement="hero"')
                 self.assertNotContains(response, 'data-app-promo-placement="guide_primary"')
                 self.assertLess(response.content.index(b'id="chatForm"'), response.content.index(b'data-app-promo-placement="inline_card"'))
                 self.assertIn("User-Agent", response["Vary"])
@@ -262,7 +268,8 @@ class PlatformLandingTests(TestCase):
     def test_android_client_hint_keeps_web_primary_without_full_user_agent(self):
         response = self.client.get("/", HTTP_SEC_CH_UA_PLATFORM='"Android"')
         self.assertContains(response, 'Get my next reply')
-        self.assertNotContains(response, 'data-app-promo-placement="hero"')
+        self.assertContains(response, 'data-app-promo-placement="hero"', count=1)
+        self.assertIn("Sec-CH-UA-Platform", response["Vary"])
 
 
 class ConversionReportTests(TestCase):
